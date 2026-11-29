@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-03",
+  "updated": "2026-11-29",
   "profile": {
     "name": "Arush Gumber",
     "email": "arush23136@iiitd.ac.in",
@@ -242,13 +242,14 @@
     "news": "updates faster than my stock portfolio",
     "failure": "all true, especially no. 1"
   },
-  "researchIntro": "{count} peer-reviewed papers, including an ICML Spotlight, a TMLR journal paper and EMNLP. The A★ tag marks A* venues; * and † mark equal contribution.",
+  "researchIntro": "{count} peer-reviewed papers, including an ICML Spotlight, a TMLR journal paper, EMNLP, EACL Findings and a NeurIPS workshop oral. The A★ tag marks A* venues; * and † mark equal contribution.",
   "publications": [
     {
       "title": "Uncovering the Latent Potential of Deep Intermediate Representations",
       "authors": "A. Batra, A. Gumber*, A. Khandelwal*, J. Khemani, A. Gupta",
       "venue": "ICML 2026",
       "status": "Spotlight",
+      "highlight": true,
       "tier": "conference",
       "year": 2026,
       "astar": true,
@@ -265,6 +266,7 @@
       "authors": "A. Batra, K. Thukral, D. Sharma*, A. Khandelwal*, A. Gumber*",
       "venue": "EMNLP 2026",
       "status": "Industry Track",
+      "highlight": true,
       "tier": "conference",
       "year": 2026,
       "astar": true,
@@ -273,6 +275,21 @@
       },
       "summary": "NanoDroid, a 5.1M-parameter detector at 90.8% weighted F1, rivaling UniXcoder with about 25× fewer parameters.",
       "note": "An earlier version appeared at ICML 2026 workshops.",
+      "domain": "llm"
+    },
+    {
+      "title": "Reading Between the Layers: Where Representation Quality Lives, and What Geometry Reveals",
+      "authors": "A. Batra*, A. Khandelwal*, A. Gumber*, K. Thukral, K. Agrawal†, D. Sharma†",
+      "venue": "EACL 2027",
+      "status": "Findings",
+      "tier": "conference",
+      "year": 2027,
+      "astar": false,
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.31496",
+        "openreview": "https://openreview.net/forum?id=jzbWMRwWl9"
+      },
+      "summary": "A closed-form, label-free Stable Geometry Index picks strong probing layers without labeled sweeps, lifting Hit@3 from 0.39 to 0.52 across 383 evaluation groups and 25 text models. A follow-up to LOES.",
       "domain": "llm"
     },
     {
@@ -296,7 +313,8 @@
       "title": "TOAM-YOLO: A Tiny Object-Aware Multi-Expert YOLO Framework for Diverse Domains",
       "authors": "V. Sharma*, A. Batra*, A. Gumber*, R. Gupta, A. Gupta",
       "venue": "TMLR",
-      "status": "Accepted Jul 2026",
+      "status": "Accepted in July",
+      "highlight": true,
       "tier": "journal",
       "year": 2026,
       "astar": true,
@@ -305,6 +323,20 @@
       },
       "summary": "Hessian-curvature and Fourier-frequency experts with three-level attention, plug-and-play on YOLOv11/v12; consistent mAP gains on five tiny-object and blood-cell benchmarks for only 0.75M extra parameters.",
       "domain": "vision"
+    },
+    {
+      "title": "Pretraining Buys Short-Horizon Direction: A Randomly-Initialized Control for Frozen Temporal Representations",
+      "authors": "A. Gumber, A. Batra, H. Dehra, S. Gumber, N. Batra, A. Khandelwal, K. Thukral",
+      "venue": "NeurIPS 2026 Workshop",
+      "venueLong": "Foundation Models for Temporal Systems",
+      "status": "Oral, 9 of 154 accepted papers",
+      "highlight": true,
+      "tier": "workshop",
+      "year": 2026,
+      "links": {},
+      "summary": "An untrained twin matches a trained JEPA on volatility; pretraining adds only one to two hours of directional signal.",
+      "note": "Extended version under double-blind review.",
+      "domain": "market"
     },
     {
       "title": "When the Label Measures the Estimator: Threshold Leakage in Estimate-Scaled Evaluation Labels",
@@ -322,21 +354,6 @@
       "domain": "market"
     },
     {
-      "title": "Pretraining Buys Short-Horizon Direction: A Randomly-Initialized Control for Frozen Temporal Representations",
-      "authors": "A. Gumber, A. Batra, H. Dehra, S. Gumber, N. Batra, A. Khandelwal, K. Thukral",
-      "venue": "NeurIPS 2026 Workshop",
-      "venueLong": "Foundation Models for Temporal Systems",
-      "status": "Accepted",
-      "tier": "workshop",
-      "year": 2026,
-      "links": {
-        "openreview": "https://openreview.net/forum?id=MsX8cuxxRm"
-      },
-      "summary": "An untrained twin matches a trained JEPA on volatility; pretraining adds only one to two hours of directional signal.",
-      "note": "Extended version under double-blind review.",
-      "domain": "market"
-    },
-    {
       "title": "The Wrong Clock for Transaction Streams: Why Equal-Time Windows Fail as Trading Thins",
       "authors": "A. Gumber, S. Gumber, T. P. Singh, P. V. Garg, I. Shekhar",
       "venue": "NeurIPS 2026 Workshop",
@@ -344,9 +361,7 @@
       "status": "Accepted",
       "tier": "workshop",
       "year": 2026,
-      "links": {
-        "openreview": "https://openreview.net/forum?id=kfitgafGIs"
-      },
+      "links": {},
       "summary": "A volume clock adds 5.1 points of direction accuracy over equal-time windows across 14 NASDAQ ITCH sessions.",
       "domain": "market"
     },
@@ -358,9 +373,7 @@
       "status": "Accepted",
       "tier": "workshop",
       "year": 2026,
-      "links": {
-        "openreview": "https://openreview.net/forum?id=fyuj2Yuazx"
-      },
+      "links": {},
       "summary": "Range-based volatility estimators breach a loss limit at 1.9× its design rate; test-martingale monitoring catches it.",
       "note": "Extended version under double-blind review.",
       "domain": "market"
@@ -373,9 +386,7 @@
       "status": "Accepted",
       "tier": "workshop",
       "year": 2026,
-      "links": {
-        "openreview": "https://openreview.net/forum?id=nfgtvnMKLt"
-      },
+      "links": {},
       "summary": "A deflation cascade shows that in-sample geometry signals survive certification under none of seven encoders.",
       "note": "Extended version under double-blind review.",
       "domain": "market"
@@ -777,6 +788,18 @@
     }
   ],
   "news": [
+    {
+      "date": "Nov 2026",
+      "title": "Findings of EACL 2027: Reading Between the Layers accepted",
+      "tag": "conference",
+      "detail": "Where representation quality lives inside a network, and a label-free way to find it from geometry. Co-first author."
+    },
+    {
+      "date": "Nov 2026",
+      "title": "Oral at the NeurIPS 2026 FMTS workshop",
+      "tag": "workshop",
+      "detail": "Pretraining Buys Short-Horizon Direction was selected as an oral, 9 of 154 accepted papers."
+    },
     {
       "date": "Nov 2026",
       "title": "Reviewing for ICLR 2027 and AISTATS 2027",

@@ -439,7 +439,7 @@
       if (p.astar) venue.appendChild(el('span', 'badge-astar', 'A*'));
       meta.appendChild(venue);
       if (p.venueLong) meta.appendChild(el('div', null, p.venueLong));
-      var hot = /Spotlight|Industry|Accepted Jul/.test(p.status);
+      var hot = p.highlight === true;
       meta.appendChild(el('div', hot ? 'status-hot' : null, p.status + (p.tier === 'preprint' ? '' : ' · ' + p.year)));
       var body = el('div');
       body.appendChild(el('h3', 'title', p.title));
