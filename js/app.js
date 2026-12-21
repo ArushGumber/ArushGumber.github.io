@@ -193,7 +193,7 @@
     var main = groups[0][1].length, shop = groups[1][1].length;
     var s = section('publications', 'Publications');
     add(s, 'p', 'lead', '**' + (main + shop) + ' peer-reviewed papers:** ' + main +
-      ' at conferences and journals, ' + shop + ' at workshops. * equal first, † equal second.');
+      ' at conferences and journals, ' + shop + ' at workshops. Matching * or † marks equal contribution.');
     groups.forEach(function (g) {
       if (!g[1].length) return;
       add(s, 'h3', null, g[0]);
