@@ -10,239 +10,138 @@
       "github": "https://github.com/ArushGumber",
       "linkedin": "https://www.linkedin.com/in/arushgumber/"
     },
-    "tagline": "researcher · engineer · founder"
+    "degree": "B.Tech in Computer Science and AI, IIIT-Delhi, 2023–2027. GPA **8.91/10**.",
+    "claim": "Networks hold more than we read out of them.",
+    "bio": [
+      "I study what trained networks learn and how to read it out of them. We usually read a network at its final layer, through short text labels for its features, or by asking the model itself. My research shows that each of these misses information the network holds.",
+      "I work with **Prof. Anubha Gupta** at IIIT-Delhi, **Prof. Phan Xuan Tan** at SHIBA AI, Tokyo, and **Prof. Dagmar Gromann** at the University of Vienna. I also co-founded **StarkVision**, a student research group of about 20, and **NivionAI**, which does few-shot detection in satellite imagery.",
+      "Recent work: **ICML 2026 Spotlight**, **ICLR 2027**, **TMLR**, and an **oral** at a NeurIPS 2026 workshop."
+    ],
+    "photo": {
+      "file": "icml-solo",
+      "alt": "Arush Gumber in front of a solo-author poster at ICML 2026",
+      "caption": "ICML 2026, Seoul. My first solo-author paper."
+    }
   },
   "connect": {
     "label": "Request résumé",
     "subject": "Let's connect",
     "body": "Hi Arush,\n\nI came across your portfolio and would like to connect. Could you please share your résumé?\n\nThanks!"
   },
-  "hero": {
-    "kicker": "input · x = arush",
-    "footnotes": [
-      "founder, compression enjoyer, sweats through every pitch, ships anyway",
-      "researcher, insufferable about rigor, reviewer 2 in spirit"
-    ],
-    "formula": {
-      "lhs": "Arush",
-      "left": "Hendricks",
-      "right": "Cooper",
-      "where": "is resampled daily."
-    },
-    "proof": "By construction. See the papers and the companies below."
-  },
-  "about": {
-    "headline": [
+  "figure": {
+    "title": "What the network holds, and what we get by asking the usual way",
+    "held": "in the network",
+    "read": "what the usual readout gives",
+    "rows": [
       {
-        "text": "Somewhere between "
+        "question": 1,
+        "how": "Read the final layer",
+        "setting": "wav2vec2-B, sound classification accuracy on ESC-50",
+        "read": 31.5,
+        "held": 69.3,
+        "readLabel": "final layer",
+        "heldLabel": "layer 2 of 12",
+        "paper": "audio-layers"
       },
       {
-        "text": "Richard Hendricks",
-        "tone": "accent"
+        "question": 2,
+        "how": "Give each feature a label",
+        "setting": "Whisper-S, sparse features between layers 10 and 11, CREMA-D",
+        "read": 0,
+        "held": 99.8,
+        "readLabel": "active features that mean one class",
+        "heldLabel": "next layer explained by them (R²)",
+        "paper": "audio-features"
       },
       {
-        "text": " and "
-      },
-      {
-        "text": "Sheldon Cooper",
-        "tone": "accent"
-      },
-      {
-        "text": "."
+        "question": 3,
+        "how": "Ask the model",
+        "setting": "Negative emotions added inside Qwen3.5‑9B",
+        "read": 5.9,
+        "held": 99.5,
+        "readLabel": "times it picks the right label",
+        "heldLabel": "decoded from activations (lowest of 7 models)",
+        "paper": "valence"
       }
     ],
-    "credentials": "Final-year **B.Tech, Computer Science and AI, IIIT-Delhi** (2023–2027) · **GPA 8.91/10** · thesis with **Prof. Anubha Gupta** (SBILab) · research intern at **SHIBA AI** · collaborating with the **University of Vienna** · previously ML intern at **S&P Global**.",
-    "intro": "Modern models learn representations that nobody fully reads. The subject spends most waking hours reading them: **which layers hold the signal, what words fail to describe, what models do not say about themselves, and when an evaluation is quietly lying.** The work runs on a recurring hunch that the domain changes but the underlying game usually does not, so the same questions get asked of images, audio, graphs, language and order books.",
-    "footnote": "Trading markets since age 16, which is probably why every backtest that looks too good gets audited twice.",
-    "paragraphs": [
-      "I study **what deep models actually learn**: which layer knows what, what a description of a feature leaves out, whether a model's account of itself matches its activations, and how much of it all came from training.",
-      "Then I make it pay rent: on satellites under a government NDA, on documents at S&P Global, on order books. **I have traded markets since I was 16.**"
-    ]
+    "control": {
+      "question": 4,
+      "how": "Then check an untrained twin",
+      "text": "Same architecture, random weights. On market volatility it matches the trained encoder, so training earned nothing there. What training does add is one to two hours of direction.",
+      "paper": "untrained-twin"
+    },
+    "caption": "Results from the papers, in percent. Each row measures something different, so compare within a row, not across. In row 3 the model chooses between two words, so guessing would give 50."
   },
-  "keyFacts": [
+  "questions": [
     {
-      "value": "18",
-      "label": "peer-reviewed papers",
-      "countAccepted": true
+      "title": "Where does the information live?",
+      "text": "The final layer is usually treated as a network's best summary. Often it is not: what a task needs tends to sit in intermediate layers, and a layer's geometry can say so before anyone has labels.",
+      "next": "What property tells us, without labels and with guarantees, that a representation can be trusted?",
+      "papers": [
+        [
+          "loes",
+          "LOES, ICML 2026"
+        ],
+        [
+          "sgi",
+          "Stable Geometry Index, Findings of EACL 2027"
+        ],
+        [
+          "audio-layers",
+          "Audio encoders, ICML workshop"
+        ]
+      ]
     },
     {
-      "value": "ICML",
-      "label": "2026 **Spotlight**"
+      "title": "What do our words for a feature leave out?",
+      "text": "Interpretability usually ends when a feature gets a name. I want to know what the name misses, and whether that remainder is noise or something the network really uses.",
+      "next": "Can we measure what a feature encodes that words cannot express?",
+      "papers": [
+        [
+          "audio-features",
+          "Faithful Is Not Interpretable, ICML workshop"
+        ],
+        [
+          "review-vision",
+          "Two papers under review"
+        ]
+      ]
     },
     {
-      "value": "ICLR",
-      "label": "2027 main conference"
+      "title": "Can a model's account of itself be trusted?",
+      "text": "Across 15 language models, what is decodable, what drives behaviour and what the model says turned out to be three different things.",
+      "next": "When does a self-description match the activations, and can a mismatch warn us about unsafe behaviour?",
+      "papers": [
+        [
+          "valence",
+          "Valence Asymmetries, ICLR 2027"
+        ],
+        [
+          "debate",
+          "Who Convinced Whom?, Findings of AAMAS 2027"
+        ]
+      ]
     },
     {
-      "value": "TMLR",
-      "label": "2026 journal, co-first author"
-    },
-    {
-      "value": "₹38L",
-      "label": "(about $40K) in grants and prizes, **Top 3 of 670+**"
-    },
-    {
-      "value": "8.91",
-      "label": "GPA out of 10, IIIT-Delhi"
+      "title": "How much of it came from training at all?",
+      "text": "The control I trust most is an untrained twin: same architecture, random weights, same evaluation. Much apparent skill comes from the evaluation, not the model.",
+      "next": "Which parts of a representation are earned in training, and which come free with the architecture and the data?",
+      "papers": [
+        [
+          "untrained-twin",
+          "Pretraining Buys Direction, NeurIPS workshop oral"
+        ],
+        [
+          "threshold-leakage",
+          "Threshold leakage, NeurIPS workshop"
+        ],
+        [
+          "wrong-clock",
+          "The Wrong Clock, NeurIPS workshop"
+        ]
+      ]
     }
   ],
-  "photos": [
-    {
-      "file": "cvpr-demo",
-      "width": 1100,
-      "height": 828,
-      "alt": "Arush presenting his live demo at the CVPR 2025 demo booth",
-      "where": "Nashville, Tennessee",
-      "caption": "My first deep learning project, which became a paper and then a live demo.",
-      "year": 2025,
-      "order": 1,
-      "group": "conference",
-      "venue": "CVPR 2025 · Nashville"
-    },
-    {
-      "file": "icml-loes",
-      "width": 1400,
-      "height": 1054,
-      "alt": "A crowd of people gathered in front of the LOES poster at ICML 2026",
-      "where": "Seoul, South Korea",
-      "caption": "A crowd around the LOES poster, larger than we planned for.",
-      "year": 2026,
-      "order": 2,
-      "group": "conference",
-      "venue": "ICML 2026 · Seoul"
-    },
-    {
-      "file": "icml-solo",
-      "width": 1054,
-      "height": 1400,
-      "alt": "Arush standing in front of his solo-author poster at the ICML 2026 AI4Good workshop",
-      "where": "Seoul, South Korea",
-      "caption": "My first solo-author paper.",
-      "year": 2026,
-      "order": 3,
-      "group": "conference",
-      "venue": "ICML 2026 · Seoul"
-    },
-    {
-      "file": "brooklyn",
-      "width": 1054,
-      "height": 1400,
-      "alt": "Arush on the Brooklyn Bridge at sunset",
-      "where": "Brooklyn Bridge, New York",
-      "caption": "Brooklyn Bridge. A rare occasion on which the subject was outdoors.",
-      "year": 2026,
-      "order": 4,
-      "group": "personal"
-    },
-    {
-      "file": "skyline",
-      "width": 1054,
-      "height": 1400,
-      "alt": "Arush at night with the Manhattan skyline behind him",
-      "where": "Manhattan, from the Hudson",
-      "caption": "Manhattan after close. Market hours are a suggestion.",
-      "year": 2026,
-      "order": 5,
-      "group": "personal"
-    },
-    {
-      "file": "nyse",
-      "width": 1054,
-      "height": 1400,
-      "alt": "Arush looking up at the New York Stock Exchange on Wall Street",
-      "where": "NYSE, Wall Street, New York",
-      "caption": "Wall Street. Looking up, for now.",
-      "year": 2026,
-      "order": 6,
-      "label": "the long-term goal",
-      "group": "cover"
-    }
-  ],
-  "layers": [
-    {
-      "id": "input",
-      "lo": 0,
-      "hi": 0,
-      "name": "input"
-    },
-    {
-      "id": "about",
-      "lo": 1,
-      "hi": 1,
-      "name": "embed",
-      "title": "About",
-      "op": "h₁ = embed(x)"
-    },
-    {
-      "id": "papers",
-      "lo": 2,
-      "hi": 3,
-      "name": "papers",
-      "title": "Papers",
-      "op": "attention, main track"
-    },
-    {
-      "id": "workshops",
-      "lo": 4,
-      "hi": 5,
-      "name": "workshops",
-      "title": "Workshops and under review",
-      "op": "many heads, one question"
-    },
-    {
-      "id": "companies",
-      "lo": 6,
-      "hi": 7,
-      "name": "companies",
-      "title": "Companies",
-      "op": "residual stream · things that compound"
-    },
-    {
-      "id": "projects",
-      "lo": 8,
-      "hi": 8,
-      "name": "projects",
-      "title": "Projects",
-      "op": "MLP · where the facts live"
-    },
-    {
-      "id": "experience",
-      "lo": 9,
-      "hi": 10,
-      "name": "experience",
-      "title": "Experience",
-      "op": "fine-tuning runs"
-    },
-    {
-      "id": "news",
-      "lo": 11,
-      "hi": 11,
-      "name": "news",
-      "title": "News",
-      "op": "training log, newest first"
-    },
-    {
-      "id": "failure",
-      "lo": 12,
-      "hi": 12,
-      "name": "failure modes",
-      "title": "Known failure modes",
-      "op": "read before collaborating"
-    },
-    {
-      "id": "head",
-      "lo": 13,
-      "hi": 13,
-      "name": "output head",
-      "title": "Output",
-      "op": "p(next step | you)"
-    }
-  ],
-  "notes": {
-    "news": "updates faster than my stock portfolio",
-    "failure": "all true, especially no. 1"
-  },
-  "researchIntro": "{count} peer-reviewed papers: {main} at conferences and journals, {workshop} at workshops. The A* tag marks main-conference papers at A* venues; * and † mark equal contribution.",
   "publications": [
     {
       "title": "Uncovering the Latent Potential of Deep Intermediate Representations",
@@ -259,7 +158,10 @@
         "code": "https://github.com/arnesh2212/loes"
       },
       "summary": "LOES selects task-discriminative layer subspaces under orthogonality/isotropy constraints, with a geometric fine-tuning loss; gains over transfer baselines grow with depth.",
-      "domain": "llm"
+      "domain": "llm",
+      "question": 1,
+      "id": "loes",
+      "part": "mathematical formulation, method development and implementation."
     },
     {
       "title": "Valence Asymmetries in Language Models: Representation, Behaviour, and Self-Report",
@@ -274,7 +176,10 @@
         "project": "https://arnesh2212.github.io/valence-asymmetries/"
       },
       "summary": "Across 171 emotions and 15 LLMs, valence forms a near-planar geometry that shapes behaviour such as refusal, yet models are far less likely to report negative emotions than positive ones, even when those emotions are decodable almost perfectly from their activations.",
-      "domain": "llm"
+      "domain": "llm",
+      "question": 3,
+      "id": "valence",
+      "part": "emotion geometry and self-report."
     },
     {
       "title": "TOAM-YOLO: A Tiny Object-Aware Multi-Expert YOLO Framework for Diverse Domains",
@@ -289,7 +194,8 @@
         "openreview": "https://openreview.net/forum?id=2lIE1tgmRN"
       },
       "summary": "Hessian-curvature and Fourier-frequency experts with three-level attention, plug-and-play on YOLOv11/v12; consistent mAP gains on five tiny-object and blood-cell benchmarks for only 0.75M extra parameters.",
-      "domain": "vision"
+      "domain": "vision",
+      "part": "attention at pixel, patch and region levels."
     },
     {
       "title": "Catching AI-Generated Code at Scale: A Lightweight and Interpretable Detector for the LLM Era",
@@ -320,7 +226,9 @@
         "openreview": "https://openreview.net/forum?id=jzbWMRwWl9"
       },
       "summary": "A closed-form, label-free Stable Geometry Index picks strong probing layers without labeled sweeps, lifting Hit@3 from 0.39 to 0.52 across 383 evaluation groups and 25 text models. A follow-up to LOES.",
-      "domain": "llm"
+      "domain": "llm",
+      "question": 1,
+      "id": "sgi"
     },
     {
       "title": "Who Convinced Whom? Tracing How LLMs Change Their Minds in Multi-Agent Systems",
@@ -335,7 +243,9 @@
       "summary": "MAD Bench, 2,400 questions: multi-agent debate raises unanimous wrong answers by 3.1 to 7.4 points, and we trace who moved whom.",
       "domain": "llm",
       "venueLong": "Autonomous Agents and Multiagent Systems",
-      "astar": false
+      "astar": false,
+      "question": 3,
+      "id": "debate"
     },
     {
       "title": "M-SCAN: A Multistage Framework for Lumbar Spinal Canal Stenosis Grading Using Multi-View Cross Attention",
@@ -366,7 +276,10 @@
       "links": {},
       "summary": "An untrained twin matches a trained JEPA on volatility; pretraining adds only one to two hours of directional signal.",
       "note": "Extended version under double-blind review.",
-      "domain": "market"
+      "domain": "market",
+      "question": 4,
+      "id": "untrained-twin",
+      "part": "lead author."
     },
     {
       "title": "When the Label Measures the Estimator: Threshold Leakage in Estimate-Scaled Evaluation Labels",
@@ -381,7 +294,9 @@
       },
       "summary": "When labels are scaled by an estimate, estimator error leaks into the label and manufactures ranking skill that is not there.",
       "note": "Extended version under double-blind review.",
-      "domain": "market"
+      "domain": "market",
+      "question": 4,
+      "id": "threshold-leakage"
     },
     {
       "title": "The Wrong Clock for Transaction Streams: Why Equal-Time Windows Fail as Trading Thins",
@@ -393,7 +308,9 @@
       "year": 2026,
       "links": {},
       "summary": "A volume clock adds 5.1 points of direction accuracy over equal-time windows across 14 NASDAQ ITCH sessions.",
-      "domain": "market"
+      "domain": "market",
+      "question": 4,
+      "id": "wrong-clock"
     },
     {
       "title": "Monitoring a Volatility-Targeted Loss Limit: A Case Study in Estimator-Induced Miscalibration",
@@ -406,7 +323,8 @@
       "links": {},
       "summary": "Range-based volatility estimators breach a loss limit at 1.9× its design rate; test-martingale monitoring catches it.",
       "note": "Extended version under double-blind review.",
-      "domain": "market"
+      "domain": "market",
+      "question": 4
     },
     {
       "title": "Do Scalar Summaries of Foundation-Model Embedding Geometry Improve Volatility Forecasting? A Calibrated, Leakage-Aware Audit",
@@ -419,11 +337,12 @@
       "links": {},
       "summary": "A deflation cascade shows that in-sample geometry signals survive certification under none of seven encoders.",
       "note": "Extended version under double-blind review.",
-      "domain": "market"
+      "domain": "market",
+      "question": 4
     },
     {
       "title": "Faithful Is Not Interpretable: Sparse Features, Circuits, and Robustness in Frozen Audio Encoders",
-      "authors": "A. Batra, A. Khandelwal*, A. Gumber*, K. Thukral*",
+      "authors": "A. Batra, A. Khandelwal†, A. Gumber†, K. Thukral†",
       "venue": "ICML 2026 Workshop",
       "venueLong": "ML for Audio",
       "status": "Accepted",
@@ -433,11 +352,13 @@
         "paper": "https://mlforaudioworkshop.github.io/accepted_submissions_2026/CameraReadys%204-83/74/CameraReady/Faithful%20Is%20Not%20Interpretable_compressed.pdf"
       },
       "summary": "SAEs and transcoders on seven audio encoders reach R² 0.998 yet correlate only 0.12 with monosemanticity.",
-      "domain": "audio"
+      "domain": "audio",
+      "question": 2,
+      "id": "audio-features"
     },
     {
       "title": "Where to Read a Frozen Audio Encoder: Objective-Induced Geometry and Zero-Label Layer Selection",
-      "authors": "A. Batra, A. Khandelwal*, A. Gumber*, K. Thukral*",
+      "authors": "A. Batra, A. Khandelwal†, A. Gumber†, K. Thukral†",
       "venue": "ICML 2026 Workshop",
       "venueLong": "ML for Audio",
       "status": "Accepted",
@@ -447,7 +368,9 @@
         "paper": "https://mlforaudioworkshop.github.io/accepted_submissions_2026/CameraReadys%204-83/73/CameraReady/Where%20to%20Read%20a%20Frozen%20Audio%20Encoder.pdf"
       },
       "summary": "Label-free layer selection recovers 24 to 38 points lost to final-layer readout and cuts low-resource ASR CER by up to 23.9%.",
-      "domain": "audio"
+      "domain": "audio",
+      "question": 1,
+      "id": "audio-layers"
     },
     {
       "title": "Adaptive Trimodal Fusion for Mental-Health Symptom Classification in Memes",
@@ -515,7 +438,9 @@
       "links": {},
       "summary": "How much of a vision model's learned features can be put into language, and whether the part that cannot still carries meaning.",
       "note": "Descriptive heading, not the title. Title and authors withheld during review.",
-      "domain": "vision"
+      "domain": "vision",
+      "question": 2,
+      "id": "review-vision"
     },
     {
       "title": "What independently trained vision-language models share",
@@ -526,306 +451,9 @@
       "links": {},
       "summary": "How much visual information carries over between models that were never trained together.",
       "note": "Descriptive heading, not the title. Title and authors withheld during review.",
-      "domain": "multimodal"
-    }
-  ],
-  "companies": [
-    {
-      "name": "NivionAI",
-      "role": "Co-Founder",
-      "dates": "Nov 2025 – now",
-      "domain": "vision",
-      "detail": "Few-shot satellite object detection under an **NDA with NCIIPC (NTRO), Government of India**. It grew out of our **Top 3** finish among 670+ startups in the NCIIPC AI Grand Challenge.",
-      "stats": [
-        {
-          "value": "₹38L",
-          "label": "secured · ₹30L grants + ₹8L prizes (NCIIPC)"
-        },
-        {
-          "value": "Top 3",
-          "label": "in PS-03 of 670+ nationwide · Stage 2 cleared"
-        }
-      ]
-    },
-    {
-      "name": "StarkVision",
-      "role": "Co-Founder & Lead Researcher",
-      "dates": "Aug 2024 – now",
-      "domain": "llm",
-      "detail": "A 20-member student AI/ML research collective at IIIT-Delhi. Our work spans an ICML 2026 Spotlight, ICLR 2027, a TMLR journal paper, EMNLP 2026 Industry Track, Findings of EACL 2027, CVPR 2025 Demo Track and a run of ICML and NeurIPS workshop papers. I set research direction, design experiments and mentor juniors from idea to acceptance; I was technical lead on our NCIIPC AI Grand Challenge entry, which became NivionAI.",
-      "badges": [
-        "ICML 2026 Spotlight",
-        "ICLR 2027",
-        "TMLR 2026",
-        "EMNLP 2026 Industry",
-        "Findings of EACL 2027",
-        "CVPR 2025 Demo"
-      ],
-      "stats": [
-        {
-          "value": "20",
-          "label": "members in the collective"
-        },
-        {
-          "value": "10+",
-          "label": "juniors mentored to publication"
-        }
-      ]
-    }
-  ],
-  "projects": [
-    {
-      "id": "sat",
-      "kicker": "Vision · Gov. AI Challenge · now NivionAI",
-      "title": "Few-Shot Visual Search in Satellite Imagery",
-      "subtitle": "NCIIPC Startup India AI Grand Challenge (PS-03)",
-      "problem": "Locate rare, tiny targets (<0.1% of image) from a handful of labels.",
-      "built": "A multi-stage detect-then-verify pipeline: weak-label expansion, ensembled detection, and feature/geometry verification to kill false positives.",
-      "metricValue": "+35% mAP",
-      "metricLabel": "over baseline · Top 3 of 670+ · Stage 2 cleared · ₹38L",
-      "tags": [
-        "Few-Shot",
-        "Detection",
-        "Satellite",
-        "Retrieval"
-      ],
-      "links": {},
-      "domain": "vision"
-    },
-    {
-      "id": "rank",
-      "kicker": "Financial Markets",
-      "title": "LangGraph Multi-Agent Stock Reranker",
-      "subtitle": "Implicit-feedback collaborative filtering for weekly equity ranking",
-      "problem": "Rank weekly Indian equities as regimes shift and signals decay.",
-      "built": "A bounded LangGraph multi-agent reranker over a tuned blend of 7 expert rankers, with LLM sub-agents injecting macro, news and fundamentals.",
-      "metricValue": "+22.51%",
-      "metricLabel": "cumulative · Sharpe 1.45 · beat Nifty 50 in 28/41 wks",
-      "tags": [
-        "Quant",
-        "LangGraph",
-        "Multi-Agent",
-        "Learn-to-Rank"
-      ],
-      "links": {
-        "preprint": "https://drive.google.com/file/d/1YUOSAEDwx0VHwnmYGBABRjqN9IYPocAE/view?usp=sharing"
-      },
-      "domain": "market"
-    },
-    {
-      "id": "hft",
-      "kicker": "Financial Markets · In development",
-      "title": "Algorithmic Trading System",
-      "subtitle": "NSE tick data · Kite API · in development",
-      "problem": "Trade NSE intraday in real time, from signal to execution to monitoring.",
-      "built": "LSTM/Transformer forecasters on tick data with sentiment features, Kite API execution and a live monitoring dashboard, handling 1,000+ ticks per second.",
-      "metricValue": "1k+ ticks/s",
-      "metricLabel": "LSTM/Transformer · Kite API · live dashboard",
-      "tags": [
-        "Quant",
-        "Time-Series",
-        "Execution"
-      ],
-      "links": {},
-      "domain": "market"
-    },
-    {
-      "id": "droid",
-      "kicker": "Robotics · World Models",
-      "title": "DroidPlanner: JEPA World Model",
-      "subtitle": "Multi-step latent consistency & spatial aggregation for planning",
-      "problem": "Plan offline, goal-conditioned, from latent dynamics, stably.",
-      "built": "Extended LeWM-style JEPA with a K=3 latent-consistency loss and a PatchSpatialAggregator restoring ViT patch info via gated pyramid fusion.",
-      "metricValue": "85.0±1.15",
-      "metricLabel": "DMControl Reacher · 4.6× variance contraction · ~3% params",
-      "tags": [
-        "JEPA",
-        "Planning",
-        "Self-Supervised"
-      ],
-      "links": {
-        "preprint": "https://drive.google.com/file/d/1UarPLUdkPoJXkTfVJI1n8sCsYnv4r_8T/view?usp=sharing"
-      },
-      "domain": "robotics"
-    },
-    {
-      "id": "redact",
-      "kicker": "Multimodal · Privacy",
-      "title": "REDACT: Data Privacy Platform",
-      "subtitle": "Smart India Hackathon 2024 · Top 2 / 100+",
-      "problem": "Redact PII across text, images and documents reliably.",
-      "built": "A multimodal redaction engine with BERT-based NLP and few-shot domain adaptation for legal/medical docs, behind a secure pipeline.",
-      "metricValue": "99%",
-      "metricLabel": "detection accuracy · national finalist",
-      "tags": [
-        "Multimodal",
-        "NLP",
-        "PII"
-      ],
-      "links": {
-        "code": "https://github.com/ArushGumber/TrueSight",
-        "demo": "https://www.youtube.com/watch?v=-Awr0FBJfjY"
-      },
-      "domain": "multimodal"
-    },
-    {
-      "id": "amazon",
-      "kicker": "Multimodal · Competition",
-      "title": "Multimodal Price Prediction",
-      "subtitle": "Amazon ML Challenge 2025 · Rank 54 / 20,000+",
-      "problem": "Predict product price from image + text without price lookups.",
-      "built": "Fused CLIP ViT-B/32 and DINOv2 visual embeddings with TF-IDF text via cross-attention; global embedding caches for 5× inference speedup.",
-      "metricValue": "54 / 20k",
-      "metricLabel": "42.39 SMAPE · top 0.3%",
-      "tags": [
-        "CLIP",
-        "DINOv2",
-        "Cross-Attention"
-      ],
-      "links": {
-        "code": "https://github.com/ArushGumber/AmazonMlChallenge"
-      },
-      "domain": "multimodal"
-    },
-    {
-      "id": "underwater",
-      "kicker": "Audio · Bioacoustics",
-      "title": "Underwater Acoustic Event Detection",
-      "subtitle": "Unified framework · manuscript in preparation",
-      "problem": "Assess biodiversity and vessel activity from long marine soundscapes.",
-      "built": "Standardized multiple marine acoustic datasets and a joint detection framework over long-duration audio.",
-      "metricValue": "in prep",
-      "metricLabel": "time-series · signal processing",
-      "tags": [
-        "Bioacoustics",
-        "Time-Series",
-        "Audio"
-      ],
-      "links": {},
-      "domain": "audio"
-    },
-    {
-      "id": "musicbind",
-      "kicker": "Cross-Modal · Retrieval",
-      "title": "MusicBind: Cross-Modal Song Retrieval",
-      "subtitle": "Research prototype",
-      "problem": "Align audio, text, image and graph in one space for retrieval.",
-      "built": "A PyTorch cross-modal system in a hyperbolic embedding space with GNNs, evaluated on GTZAN.",
-      "metricValue": "4-modal",
-      "metricLabel": "hyperbolic embeddings · GNN",
-      "tags": [
-        "Cross-Modal",
-        "Hyperbolic",
-        "GNN"
-      ],
-      "links": {
-        "code": "https://github.com/arnesh2212/Image2Song"
-      },
-      "domain": "audio"
-    },
-    {
-      "id": "riscv",
-      "kicker": "CS Fundamentals · Architecture",
-      "title": "Custom RISC-V Assembler & Simulator",
-      "subtitle": "RV32I ISA · course project (Prof. Sujay Deb)",
-      "problem": "Assemble and execute the full RV32I instruction set, correctly.",
-      "built": "A complete assembler and simulator with full instruction encoding, memory management and a CI/CD pipeline.",
-      "metricValue": "95%",
-      "metricLabel": "test coverage · RV32I ISA · CI/CD",
-      "tags": [
-        "RISC-V",
-        "Systems",
-        "Architecture",
-        "CI/CD"
-      ],
-      "links": {
-        "code": "https://github.com/ArushGumber/Assembler"
-      },
-      "domain": "cs"
-    },
-    {
-      "id": "bidbazar",
-      "kicker": "CS Fundamentals · Databases",
-      "title": "BidBazar: Real-time Auction Platform",
-      "subtitle": "Concurrent bidding · course project (Prof. Mukesh Mohania)",
-      "problem": "Resolve concurrent bids for 1000+ users without races.",
-      "built": "A real-time auction platform with SQL-optimized bid resolution, auto-bidding and sniping protection.",
-      "metricValue": "1000+",
-      "metricLabel": "concurrent users · SQL-optimized resolution",
-      "tags": [
-        "Full-Stack",
-        "SQL",
-        "Concurrency"
-      ],
-      "links": {
-        "code": "https://github.com/ArushGumber/BidBazaar"
-      },
-      "domain": "cs"
-    },
-    {
-      "id": "marvelbirds",
-      "kicker": "CS Fundamentals · OOP & Engines",
-      "title": "Marvel Birds: Game Engine",
-      "subtitle": "Physics engine · course project (Prof. Sambuddho Chakravarty)",
-      "problem": "Build a 2D physics engine with clean, extensible architecture.",
-      "built": "A LibGDX and Box2D physics engine with collision detection, using Factory and Observer design patterns.",
-      "metricValue": "LibGDX",
-      "metricLabel": "physics · collisions · Factory/Observer",
-      "tags": [
-        "OOP",
-        "Game Engine",
-        "Design Patterns"
-      ],
-      "links": {
-        "code": "https://github.com/ArushGumber/SOTA_AP_project",
-        "demo": "https://youtu.be/BgPh7yGTrvE"
-      },
-      "domain": "cs"
-    }
-  ],
-  "experience": [
-    {
-      "title": "Research Intern, SHIBA AI (Tokyo, remote)",
-      "detail": "AI safety and mechanistic interpretability: representation-level analysis of multimodal LLMs and interventions on information flow in multi-agent debate, with Prof. Phan Xuan Tan. Who Convinced Whom? (Findings of AAMAS 2027) came out of here.",
-      "link": "https://www.shiba-ai.jp/team/arush-gumber",
-      "kind": "Research",
-      "dates": "Aug 2026 – now",
-      "domain": "llm"
-    },
-    {
-      "title": "Machine Learning Engineer Intern, S&P Global",
-      "detail": "Built an M-BERT document-relevance model for Capital IQ Pro and used LOES to pick intermediate layers; Industry Fundamentals F1 went from 40% to 90%.",
-      "kind": "Industry",
-      "dates": "Jun – Aug 2026",
-      "domain": "llm"
-    },
-    {
-      "title": "Research Collaborator, University of Vienna",
-      "detail": "With Prof. Dagmar Gromann (remote) on knowledge-graph representation learning and parameter-efficient fine-tuning.",
-      "kind": "Research",
-      "dates": "Apr 2026 – now",
-      "domain": "graph"
-    },
-    {
-      "title": "Research Intern, Infosys Centre for AI (SBILab), IIIT-Delhi",
-      "detail": "With Prof. Anubha Gupta, my thesis advisor: representation learning, multimodal fusion and robust visual recognition. LOES, TOAM-YOLO, DentalNet and drug-target affinity came out of here.",
-      "kind": "Research",
-      "dates": "Dec 2024 – now",
-      "domain": "vision"
-    },
-    {
-      "title": "Teaching Assistant, Machine Learning",
-      "detail": "120-student cohort (PhD, MTech, BTech) under Prof. Anubha Gupta: assignments, Kaggle competitions, office hours.",
-      "kind": "Teaching",
-      "dates": "Jan – May 2026",
-      "domain": "cs"
-    },
-    {
-      "title": "Computational Biology, UC San Diego",
-      "detail": "With Prof. Pengtao Xie (remote): fine-tuned Geneformer and built RNA-seq pipelines for diabetic phenotype classification.",
-      "kind": "Research",
-      "dates": "Feb – Apr 2025",
-      "domain": "bio"
+      "domain": "multimodal",
+      "question": 2,
+      "id": "review-vlm"
     }
   ],
   "news": [
@@ -858,12 +486,6 @@
       "title": "Reviewing for ICLR 2027 and AISTATS 2027",
       "tag": "service",
       "detail": "Three papers for ICLR and four for AISTATS, after reviewing for the EMNLP 2026 Industry Track."
-    },
-    {
-      "date": "Oct 2026",
-      "title": "Preprint: Who Convinced Whom?",
-      "tag": "preprint",
-      "detail": "Tracing how LLMs change their minds in multi-agent debate, with SHIBA AI."
     },
     {
       "date": "Sep 2026",
@@ -956,26 +578,223 @@
       "detail": "A 20-member student AI/ML research collective at IIIT-Delhi."
     }
   ],
-  "failureModes": [
+  "experience": [
     {
-      "title": "The founder treats sleep as a hyperparameter.",
-      "detail": "Tuned per deadline; rarely converges to eight hours."
+      "title": "Research Intern, SHIBA AI (Tokyo, remote)",
+      "detail": "AI safety and mechanistic interpretability: representation-level analysis of multimodal LLMs and interventions on information flow in multi-agent debate, with Prof. Phan Xuan Tan. Who Convinced Whom? (Findings of AAMAS 2027) came out of here.",
+      "link": "https://www.shiba-ai.jp/team/arush-gumber",
+      "kind": "Research",
+      "dates": "Aug 2026 – now",
+      "domain": "llm"
     },
     {
-      "title": "He will ask for the untrained baseline.",
-      "detail": "Several of his papers exist because a randomly initialized twin did suspiciously well."
+      "title": "Machine Learning Engineer Intern, S&P Global",
+      "detail": "Built an M-BERT document-relevance model for Capital IQ Pro and used LOES to pick intermediate layers; Industry Fundamentals F1 went from 40% to 90%.",
+      "kind": "Industry",
+      "dates": "Jun – Aug 2026",
+      "domain": "llm"
     },
     {
-      "title": "Exposure to financial markets since age 16.",
-      "detail": "Past performance is not indicative of future results. He will remind you of this about your backtest."
+      "title": "Research Collaborator, University of Vienna",
+      "detail": "With Prof. Dagmar Gromann (remote) on knowledge-graph representation learning and parameter-efficient fine-tuning.",
+      "kind": "Research",
+      "dates": "Apr 2026 – now",
+      "domain": "graph"
     },
     {
-      "title": "Overfits to hard problems.",
-      "detail": "Easy ones get delegated. Hard ones get worked on until they crack, usually around 4 a.m."
+      "title": "Research Intern, Infosys Centre for AI (SBILab), IIIT-Delhi",
+      "detail": "With Prof. Anubha Gupta, my thesis advisor: representation learning, multimodal fusion and robust visual recognition. LOES, TOAM-YOLO, DentalNet and drug-target affinity came out of here.",
+      "kind": "Research",
+      "dates": "Dec 2024 – now",
+      "domain": "vision"
     },
     {
-      "title": "Excessive equal contribution.",
-      "detail": "Asterisks and daggers appear frequently. They are earned."
+      "title": "Teaching Assistant, Machine Learning",
+      "detail": "120-student cohort (PhD, MTech, BTech) under Prof. Anubha Gupta: assignments, Kaggle competitions, office hours.",
+      "kind": "Teaching",
+      "dates": "Jan – May 2026",
+      "domain": "cs"
+    },
+    {
+      "title": "Computational Biology, UC San Diego",
+      "detail": "With Prof. Pengtao Xie (remote): fine-tuned Geneformer and built RNA-seq pipelines for diabetic phenotype classification.",
+      "kind": "Research",
+      "dates": "Feb – Apr 2025",
+      "domain": "bio"
+    }
+  ],
+  "companies": [
+    {
+      "name": "NivionAI",
+      "role": "Co-Founder",
+      "dates": "Nov 2025 – now",
+      "domain": "vision",
+      "detail": "Few-shot satellite object detection under an **NDA with NCIIPC (NTRO), Government of India**. It grew out of our **Top 3** finish among 670+ startups in the NCIIPC AI Grand Challenge.",
+      "stats": [
+        {
+          "value": "₹38L",
+          "label": "secured · ₹30L grants + ₹8L prizes (NCIIPC)"
+        },
+        {
+          "value": "Top 3",
+          "label": "in PS-03 of 670+ nationwide · Stage 2 cleared"
+        }
+      ]
+    },
+    {
+      "name": "StarkVision",
+      "role": "Co-Founder & Lead Researcher",
+      "dates": "Aug 2024 – now",
+      "domain": "llm",
+      "detail": "A 20-member student AI/ML research collective at IIIT-Delhi. Our work spans an ICML 2026 Spotlight, ICLR 2027, a TMLR journal paper, EMNLP 2026 Industry Track, Findings of EACL 2027, CVPR 2025 Demo Track and a run of ICML and NeurIPS workshop papers. I set research direction, design experiments and mentor juniors from idea to acceptance; I was technical lead on our NCIIPC AI Grand Challenge entry, which became NivionAI.",
+      "badges": [
+        "ICML 2026 Spotlight",
+        "ICLR 2027",
+        "TMLR 2026",
+        "EMNLP 2026 Industry",
+        "Findings of EACL 2027",
+        "CVPR 2025 Demo"
+      ],
+      "stats": [
+        {
+          "value": "20",
+          "label": "members in the collective"
+        },
+        {
+          "value": "10+",
+          "label": "juniors mentored to publication"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "rank",
+      "kicker": "Financial Markets",
+      "title": "LangGraph Multi-Agent Stock Reranker",
+      "subtitle": "Implicit-feedback collaborative filtering for weekly equity ranking",
+      "problem": "Rank weekly Indian equities as regimes shift and signals decay.",
+      "built": "A bounded LangGraph multi-agent reranker over a tuned blend of 7 expert rankers, with LLM sub-agents injecting macro, news and fundamentals.",
+      "metricValue": "+22.51%",
+      "metricLabel": "cumulative · Sharpe 1.45 · beat Nifty 50 in 28/41 wks",
+      "tags": [
+        "Quant",
+        "LangGraph",
+        "Multi-Agent",
+        "Learn-to-Rank"
+      ],
+      "links": {
+        "preprint": "https://drive.google.com/file/d/1YUOSAEDwx0VHwnmYGBABRjqN9IYPocAE/view?usp=sharing"
+      },
+      "domain": "market"
+    },
+    {
+      "id": "droid",
+      "kicker": "Robotics · World Models",
+      "title": "DroidPlanner: JEPA World Model",
+      "subtitle": "Multi-step latent consistency & spatial aggregation for planning",
+      "problem": "Plan offline, goal-conditioned, from latent dynamics, stably.",
+      "built": "Extended LeWM-style JEPA with a K=3 latent-consistency loss and a PatchSpatialAggregator restoring ViT patch info via gated pyramid fusion.",
+      "metricValue": "85.0±1.15",
+      "metricLabel": "DMControl Reacher · 4.6× variance contraction · ~3% params",
+      "tags": [
+        "JEPA",
+        "Planning",
+        "Self-Supervised"
+      ],
+      "links": {
+        "preprint": "https://drive.google.com/file/d/1UarPLUdkPoJXkTfVJI1n8sCsYnv4r_8T/view?usp=sharing"
+      },
+      "domain": "robotics"
+    },
+    {
+      "id": "redact",
+      "kicker": "Multimodal · Privacy",
+      "title": "REDACT: Data Privacy Platform",
+      "subtitle": "Smart India Hackathon 2024 · Top 2 / 100+",
+      "problem": "Redact PII across text, images and documents reliably.",
+      "built": "A multimodal redaction engine with BERT-based NLP and few-shot domain adaptation for legal/medical docs, behind a secure pipeline.",
+      "metricValue": "99%",
+      "metricLabel": "detection accuracy · national finalist",
+      "tags": [
+        "Multimodal",
+        "NLP",
+        "PII"
+      ],
+      "links": {
+        "code": "https://github.com/ArushGumber/TrueSight",
+        "demo": "https://www.youtube.com/watch?v=-Awr0FBJfjY"
+      },
+      "domain": "multimodal"
+    },
+    {
+      "id": "amazon",
+      "kicker": "Multimodal · Competition",
+      "title": "Multimodal Price Prediction",
+      "subtitle": "Amazon ML Challenge 2025 · Rank 54 / 20,000+",
+      "problem": "Predict product price from image + text without price lookups.",
+      "built": "Fused CLIP ViT-B/32 and DINOv2 visual embeddings with TF-IDF text via cross-attention; global embedding caches for 5× inference speedup.",
+      "metricValue": "54 / 20k",
+      "metricLabel": "42.39 SMAPE · top 0.3%",
+      "tags": [
+        "CLIP",
+        "DINOv2",
+        "Cross-Attention"
+      ],
+      "links": {
+        "code": "https://github.com/ArushGumber/AmazonMlChallenge"
+      },
+      "domain": "multimodal"
+    }
+  ],
+  "service": [
+    {
+      "label": "Mentoring",
+      "text": "More than 10 juniors at StarkVision have reached publication, with no faculty lab and no compute budget."
+    },
+    {
+      "label": "Reviewing",
+      "text": "ICLR 2027 (3 papers), AISTATS 2027 (4 papers), EMNLP 2026 Industry Track."
+    },
+    {
+      "label": "Talks",
+      "text": "M-SCAN at CVPR 2025; SocialDF at ACM ICMR 2025.",
+      "links": [
+        [
+          "M-SCAN video",
+          "https://www.youtube.com/watch?v=bVLlfGIOBiI"
+        ],
+        [
+          "SocialDF video",
+          "https://www.youtube.com/watch?v=8i3ejDl3q_Q"
+        ]
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "file": "cvpr-demo",
+      "width": 1100,
+      "height": 828,
+      "alt": "Arush presenting his live demo at the CVPR 2025 demo booth",
+      "where": "Nashville, Tennessee",
+      "caption": "My first deep learning project, which became a paper and then a live demo.",
+      "year": 2025,
+      "order": 1,
+      "group": "conference",
+      "venue": "CVPR 2025 · Nashville"
+    },
+    {
+      "file": "icml-loes",
+      "width": 1400,
+      "height": 1054,
+      "alt": "A crowd of people gathered in front of the LOES poster at ICML 2026",
+      "where": "Seoul, South Korea",
+      "caption": "A crowd around the LOES poster, larger than we planned for.",
+      "year": 2026,
+      "order": 2,
+      "group": "conference",
+      "venue": "ICML 2026 · Seoul"
     }
   ],
   "skills": {
@@ -1011,95 +830,8 @@
       "React"
     ]
   },
-  "coursework": [
-    "Machine Learning",
-    "Data Structures & Algorithms",
-    "Linear Algebra",
-    "Operating Systems",
-    "DBMS"
-  ],
   "contact": {
-    "headline": "Bring a difficult problem.",
-    "lede": "A research lab, a quant desk and a startup garage, sharing one brain. Reviewing for a venue, hiring, or building something ambitious? Let's talk.",
-    "softmax": [
-      [
-        "research collab",
-        0.36
-      ],
-      [
-        "founding team",
-        0.33
-      ],
-      [
-        "quant role",
-        0.31
-      ]
-    ],
-    "signature": {
-      "name": "Arush Gumber",
-      "label": "signed off at the output head"
-    }
-  },
-  "embedding": {
-    "button": "expand the embedding: where it all points",
-    "goal": "the long-term goal",
-    "caption": "Every paper, company, project and role, drawn as a vector. At L0 they look like nine different careers. Run the forward pass: layer by layer they **align and grow**, and by the head they read **one direction**."
-  },
-  "domains": [
-    {
-      "id": "vision",
-      "label": "Vision",
-      "color": "#1f3fd1"
-    },
-    {
-      "id": "multimodal",
-      "label": "Multimodal",
-      "color": "#4a6cf0"
-    },
-    {
-      "id": "audio",
-      "label": "Audio",
-      "color": "#0a8a64"
-    },
-    {
-      "id": "llm",
-      "label": "Language & agents",
-      "color": "#7a2ef0"
-    },
-    {
-      "id": "market",
-      "label": "Markets & time series",
-      "color": "#e2401c"
-    },
-    {
-      "id": "bio",
-      "label": "Medicine & biology",
-      "color": "#c48500"
-    },
-    {
-      "id": "graph",
-      "label": "Graphs",
-      "color": "#9a3412"
-    },
-    {
-      "id": "robotics",
-      "label": "Robotics",
-      "color": "#0e7490"
-    },
-    {
-      "id": "cs",
-      "label": "Systems",
-      "color": "#4a4740"
-    }
-  ],
-  "footer": "This state was not represented in the training distribution.",
-  "gallery": {
-    "open": "show conference samples",
-    "close": "hide conference samples",
-    "subtitle": "CVPR 2025 · ICML 2026",
-    "personalTitle": "off the clock"
-  },
-  "stamp": {
-    "title": "Updated"
+    "headline": "If one of these questions is also yours, write to me.",
+    "note": "Temperament: somewhere between Richard Hendricks and Sheldon Cooper. Will ask for the untrained baseline."
   }
 }
