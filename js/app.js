@@ -94,38 +94,27 @@
     list(more, data.news.slice(NEWS_SHOWN));
   }
 
-  function renderFigure(parent, f) {
-    var fig = add(parent, 'figure', 'compare');
-    add(fig, 'h3', null, f.title);
-    add(fig, 'p', 'compare-text', f.text);
-    var key = add(fig, 'p', 'key');
-    ['last', 'ours'].forEach(function (k, i) {
-      var item = add(key, 'span');
-      add(item, 'i', k);
-      item.appendChild(document.createTextNode(f.legend[i]));
-    });
-    f.rows.forEach(function (r) {
-      var row = add(fig, 'div', 'compare-row');
-      add(row, 'h4', null, r.task);
-      var bars = add(row, 'div');
-      ['last', 'ours'].forEach(function (k) {
-        var line = add(bars, 'div', 'bar-line');
-        add(line, 'i', k).style.width = (r[k] * 0.88) + '%';
-        add(line, k === 'ours' ? 'b' : 'span', null, Math.round(r[k]) + '%');
+  function renderOverview(data) {
+    var s = section('overview', data.overview.title);
+    data.overview.threads.forEach(function (t) {
+      var row = add(s, 'div', 'thread ' + t.name.toLowerCase());
+      var head = add(row, 'div', 'thread-head');
+      add(head, 'span', null, t.name);
+      add(head, 'h3', null, t.question);
+      var steps = add(row, 'ol');
+      t.steps.forEach(function (x) {
+        var li = add(steps, 'li');
+        add(li, 'span', 'when', x.when);
+        var h = add(li, 'h4', null, x.to ? null : x.title);
+        if (x.to) link(h, x.title, '#' + x.to);
+        add(li, 'p', null, x.text);
       });
     });
-    var cap = add(fig, 'figcaption', null, f.caption + ' From ');
-    f.sources.forEach(function (x, i) {
-      if (i) cap.appendChild(document.createTextNode(' and '));
-      link(cap, x[0], '#' + x[1]);
-    });
-    cap.appendChild(document.createTextNode('.'));
   }
 
   function renderResearch(data) {
     var s = section('research', 'Research');
     add(s, 'p', 'lead', data.researchLead);
-    renderFigure(s, data.figure);
     var grid = add(s, 'div', 'questions');
     data.questions.forEach(function (q, i) {
       var a = add(grid, 'article');
@@ -234,6 +223,7 @@
     var d = data.updated.split('-');
     document.getElementById('stamp').textContent = 'Updated ' + Number(d[2]) + ' ' + MONTHS[d[1] - 1] + ' ' + d[0];
     renderHero(data);
+    renderOverview(data);
     renderNews(data);
     renderResearch(data);
     renderPapers(data);

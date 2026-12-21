@@ -28,47 +28,6 @@
     "subject": "Let's connect",
     "body": "Hi Arush,\n\nI came across your portfolio and would like to connect. Could you please share your résumé?\n\nThanks!"
   },
-  "figure": {
-    "title": "The answer was already in the network.",
-    "text": "We did not retrain it. We only stopped reading the last layer and read better ones. The same idea worked on sound, voices, images and text.",
-    "legend": [
-      "reading the last layer",
-      "reading the layers we chose"
-    ],
-    "rows": [
-      {
-        "task": "Name an everyday sound",
-        "last": 31.5,
-        "ours": 69.3
-      },
-      {
-        "task": "Hear the emotion in a voice",
-        "last": 37.8,
-        "ours": 69.1
-      },
-      {
-        "task": "Tell which car is in a photo",
-        "last": 49.4,
-        "ours": 60.1
-      },
-      {
-        "task": "Understand a request in Urdu",
-        "last": 71.7,
-        "ours": 79.6
-      }
-    ],
-    "caption": "Percent correct on test data.",
-    "sources": [
-      [
-        "LOES, ICML 2026",
-        "loes"
-      ],
-      [
-        "Where to Read a Frozen Audio Encoder",
-        "audio-layers"
-      ]
-    ]
-  },
   "questions": [
     {
       "title": "Where does the information live?",
@@ -260,7 +219,8 @@
         "talk": "https://www.youtube.com/watch?v=bVLlfGIOBiI"
       },
       "summary": "Automated MRI spinal-stenosis grading at 0.971 AUROC with YOLO detection and multi-view cross-attention.",
-      "domain": "bio"
+      "domain": "bio",
+      "id": "mscan"
     },
     {
       "title": "Pretraining Buys Short-Horizon Direction: A Randomly-Initialized Control for Frozen Temporal Representations",
@@ -805,7 +765,7 @@
   "contact": {
     "headline": "If one of these questions is also yours, write to me."
   },
-  "researchLead": "What does a network know that we are not reading out? I ask it in four ways.",
+  "researchLead": "The first question, in four parts.",
   "awards": [
     {
       "year": "2026",
@@ -827,5 +787,91 @@
       "title": "National finalist, Smart India Hackathon",
       "text": "Top 2 of 100+ teams, with REDACT."
     }
-  ]
+  ],
+  "overview": {
+    "title": "Three questions I keep coming back to",
+    "threads": [
+      {
+        "name": "Ask",
+        "question": "What does a network know that we are not reading out?",
+        "steps": [
+          {
+            "when": "2024",
+            "title": "Joined a research lab",
+            "text": "With Prof. Anubha Gupta at IIIT-Delhi."
+          },
+          {
+            "when": "2025",
+            "title": "First paper, live at CVPR",
+            "text": "M-SCAN, a model that reads spine scans.",
+            "to": "mscan"
+          },
+          {
+            "when": "2026",
+            "title": "ICML Spotlight",
+            "text": "LOES: the last layer is often not the best one to read.",
+            "to": "loes"
+          },
+          {
+            "when": "Now",
+            "title": "ICLR 2027",
+            "text": "What language models leave out when asked about themselves.",
+            "to": "valence"
+          }
+        ]
+      },
+      {
+        "name": "Build",
+        "question": "Does it work outside the lab?",
+        "steps": [
+          {
+            "when": "2024",
+            "title": "REDACT",
+            "text": "Hides private data in documents. National hackathon finalist."
+          },
+          {
+            "when": "2025",
+            "title": "Satellite search",
+            "text": "Top 3 of 670+ startups in a Government of India challenge."
+          },
+          {
+            "when": "2026",
+            "title": "LOES at S&P Global",
+            "text": "Used in a document model. F1 went from 40% to 90%."
+          },
+          {
+            "when": "Now",
+            "title": "NivionAI",
+            "text": "The satellite work, now a company I co-founded."
+          }
+        ]
+      },
+      {
+        "name": "Share",
+        "question": "Who else gets to do research?",
+        "steps": [
+          {
+            "when": "2024",
+            "title": "Started StarkVision",
+            "text": "A student research group with no lab and no budget."
+          },
+          {
+            "when": "2025",
+            "title": "First talks",
+            "text": "At CVPR and ACM ICMR."
+          },
+          {
+            "when": "2026",
+            "title": "Taught Machine Learning",
+            "text": "Teaching assistant for 120 students, B.Tech to PhD."
+          },
+          {
+            "when": "Now",
+            "title": "20 students strong",
+            "text": "More than 10 juniors have published."
+          }
+        ]
+      }
+    ]
+  }
 }
