@@ -14,13 +14,13 @@
     "claim": "Networks hold more than we read out of them.",
     "bio": [
       "I study what trained networks learn and how to read it out of them. We usually read a network at its final layer, through short text labels for its features, or by asking the model itself. My research shows that each of these misses information the network holds.",
-      "I work with **Prof. Anubha Gupta** at IIIT-Delhi, **Prof. Phan Xuan Tan** at SHIBA AI, Tokyo, and **Prof. Dagmar Gromann** at the University of Vienna. I also co-founded **StarkVision**, a student research group of about 20, and **NivionAI**, which does few-shot detection in satellite imagery.",
-      "Recent work: **ICML 2026 Spotlight**, **ICLR 2027**, **TMLR**, and an **oral** at a NeurIPS 2026 workshop."
+      "I work with **Prof. Anubha Gupta** at IIIT-Delhi, **Prof. Phan Xuan Tan** at SHIBA AI, Tokyo, and **Prof. Dagmar Gromann** at the University of Vienna. I have been a **teaching assistant for Machine Learning** (120 students, B.Tech to PhD) and co-founded **StarkVision**, a student research group of about 20, and **NivionAI**, which does few-shot detection in satellite imagery.",
+      "Recent papers: **ICML 2026 Spotlight**, **ICLR 2027**, **TMLR**, **EMNLP 2026** Industry Track, and Findings of **EACL** and **AAMAS 2027**."
     ],
     "photo": {
       "file": "icml-solo",
-      "alt": "Arush Gumber in front of a solo-author poster at ICML 2026",
-      "caption": "ICML 2026, Seoul. My first solo-author paper."
+      "alt": "Arush Gumber at a poster session at ICML 2026",
+      "caption": "At ICML 2026, Seoul."
     }
   },
   "connect": {
@@ -29,48 +29,152 @@
     "body": "Hi Arush,\n\nI came across your portfolio and would like to connect. Could you please share your résumé?\n\nThanks!"
   },
   "figure": {
-    "title": "What the network holds, and what we get by asking the usual way",
-    "held": "in the network",
-    "read": "what the usual readout gives",
-    "rows": [
+    "title": "Same question, eight tasks: where in the network is the answer?",
+    "intro": "Most people read a network at its last layer. We kept asking whether that is the right place, on cars, streets, languages, voices and music. Each strip is one trained network, from input to output.",
+    "first": "input",
+    "last": "last layer",
+    "usedLabel": "where we found the signal",
+    "lastLabel": "where people usually look",
+    "scores": [
+      "last",
+      "ours"
+    ],
+    "groups": [
       {
-        "question": 1,
-        "how": "Read the final layer",
-        "setting": "wav2vec2-B, sound classification accuracy on ESC-50",
-        "read": 31.5,
-        "held": 69.3,
-        "readLabel": "final layer",
-        "heldLabel": "layer 2 of 12",
-        "paper": "audio-layers"
+        "name": "Vision",
+        "rows": [
+          {
+            "task": "Which car is this?",
+            "model": "DINOv2-S, Stanford Cars",
+            "layers": 12,
+            "used": [
+              7,
+              10,
+              11
+            ],
+            "last": 49.4,
+            "ours": 60.1,
+            "unit": "accuracy",
+            "paper": "loes"
+          },
+          {
+            "task": "What is in the street?",
+            "model": "BEiT-B, Cityscapes",
+            "layers": 12,
+            "used": [
+              0,
+              3,
+              11
+            ],
+            "last": 36.1,
+            "ours": 39.2,
+            "unit": "mIoU",
+            "paper": "loes"
+          }
+        ]
       },
       {
-        "question": 2,
-        "how": "Give each feature a label",
-        "setting": "Whisper-S, sparse features between layers 10 and 11, CREMA-D",
-        "read": 0,
-        "held": 99.8,
-        "readLabel": "active features that mean one class",
-        "heldLabel": "next layer explained by them (R²)",
-        "paper": "audio-features"
+        "name": "Language",
+        "rows": [
+          {
+            "task": "What does this Urdu request want?",
+            "model": "mBERT, Massive Scenario",
+            "layers": 22,
+            "used": [
+              6,
+              7,
+              9,
+              20
+            ],
+            "last": 71.7,
+            "ours": 79.6,
+            "unit": "accuracy",
+            "paper": "loes"
+          },
+          {
+            "task": "And the same in Arabic?",
+            "model": "mBERT, Massive Scenario",
+            "layers": 22,
+            "used": [
+              6,
+              7,
+              9,
+              21
+            ],
+            "last": 75.4,
+            "ours": 80.6,
+            "unit": "accuracy",
+            "paper": "loes"
+          }
+        ]
       },
       {
-        "question": 3,
-        "how": "Ask the model",
-        "setting": "Negative emotions added inside Qwen3.5‑9B",
-        "read": 5.9,
-        "held": 99.5,
-        "readLabel": "times it picks the right label",
-        "heldLabel": "decoded from activations (lowest of 7 models)",
-        "paper": "valence"
+        "name": "Speech",
+        "rows": [
+          {
+            "task": "Is this voice fake?",
+            "model": "Wav2Vec 2.0, ASVspoof 2019",
+            "layers": 12,
+            "used": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "last": 90.9,
+            "ours": 98.7,
+            "unit": "accuracy",
+            "paper": "loes"
+          },
+          {
+            "task": "What is the speaker feeling?",
+            "model": "Wav2Vec 2.0, CREMA-D",
+            "layers": 12,
+            "used": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "last": 37.8,
+            "ours": 69.1,
+            "unit": "accuracy",
+            "paper": "loes"
+          }
+        ]
+      },
+      {
+        "name": "Sound",
+        "rows": [
+          {
+            "task": "What made that sound?",
+            "model": "wav2vec2-B, ESC-50",
+            "layers": 13,
+            "used": [
+              2
+            ],
+            "last": 31.5,
+            "ours": 69.3,
+            "unit": "accuracy",
+            "paper": "audio-layers"
+          },
+          {
+            "task": "What genre is this song?",
+            "model": "wav2vec2-B, GTZAN",
+            "layers": 13,
+            "used": [
+              2
+            ],
+            "last": 43.0,
+            "ours": 71.5,
+            "unit": "accuracy",
+            "paper": "audio-layers"
+          }
+        ]
       }
     ],
-    "control": {
-      "question": 4,
-      "how": "Then check an untrained twin",
-      "text": "Same architecture, random weights. On market volatility it matches the trained encoder, so training earned nothing there. What training does add is one to two hours of direction.",
-      "paper": "untrained-twin"
-    },
-    "caption": "Results from the papers, in percent. Each row measures something different, so compare within a row, not across. In row 3 the model chooses between two words, so guessing would give 50."
+    "takeaway": "The task changes and the useful layers move, but the last layer alone is never the best place to read here. **LOES** finds the right layers with a few labels; our follow-ups find a good one with none.",
+    "caption": "Scores are test results in percent: accuracy, or mIoU for street scenes. These are examples where the gap is clear. It is not universal: image models trained only on ImageNet, such as MAE, keep most of the signal late."
   },
   "questions": [
     {
@@ -90,7 +194,8 @@
           "audio-layers",
           "Audio encoders, ICML workshop"
         ]
-      ]
+      ],
+      "evidence": "It holds up in industry too: at S&P Global, using LOES in a document-relevance model took F1 on industry fundamentals from **40% to 90%**."
     },
     {
       "title": "What do our words for a feature leave out?",
@@ -105,7 +210,8 @@
           "review-vision",
           "Two papers under review"
         ]
-      ]
+      ],
+      "evidence": "In Whisper, sparse features explain up to **99.8%** of the next layer, yet **none** of them stands for a single class."
     },
     {
       "title": "Can a model's account of itself be trusted?",
@@ -120,11 +226,12 @@
           "debate",
           "Who Convinced Whom?, Findings of AAMAS 2027"
         ]
-      ]
+      ],
+      "evidence": "An added negative emotion can be decoded from the activations over **99%** of the time. Qwen3.5‑9B picks the right word for it **5.9%** of the time; guessing gives 50%."
     },
     {
       "title": "How much of it came from training at all?",
-      "text": "The control I trust most is an untrained twin: same architecture, random weights, same evaluation. Much apparent skill comes from the evaluation, not the model.",
+      "text": "The control I trust most is an untrained twin: same architecture, random weights, same evaluation. I started this line on my own, using financial data, where it is easy to fool yourself.",
       "next": "Which parts of a representation are earned in training, and which come free with the architecture and the data?",
       "papers": [
         [
@@ -139,7 +246,8 @@
           "wrong-clock",
           "The Wrong Clock, NeurIPS workshop"
         ]
-      ]
+      ],
+      "evidence": "On market volatility, a network with random weights **matches** the trained one. Training adds only one to two hours of direction."
     }
   ],
   "publications": [
@@ -477,21 +585,9 @@
     },
     {
       "date": "Nov 2026",
-      "title": "Oral at the NeurIPS 2026 FMTS workshop",
-      "tag": "workshop",
-      "detail": "Pretraining Buys Short-Horizon Direction was selected as an oral, 9 of 154 accepted papers."
-    },
-    {
-      "date": "Nov 2026",
       "title": "Reviewing for ICLR 2027 and AISTATS 2027",
       "tag": "service",
       "detail": "Three papers for ICLR and four for AISTATS, after reviewing for the EMNLP 2026 Industry Track."
-    },
-    {
-      "date": "Sep 2026",
-      "title": "Five first-author papers at NeurIPS 2026 workshops",
-      "tag": "workshops",
-      "detail": "Evaluation done honestly in ML for finance: threshold leakage, the wrong clock for order flow, untrained controls, e-value monitoring and embedding-geometry audits."
     },
     {
       "date": "Aug 2026",
@@ -504,6 +600,18 @@
       "title": "Joined SHIBA AI as a research intern",
       "tag": "research",
       "detail": "AI safety and mechanistic interpretability, remote from Tokyo."
+    },
+    {
+      "date": "Nov 2026",
+      "title": "Oral at the NeurIPS 2026 FMTS workshop",
+      "tag": "workshop",
+      "detail": "Pretraining Buys Short-Horizon Direction was selected as an oral, 9 of 154 accepted papers."
+    },
+    {
+      "date": "Sep 2026",
+      "title": "Five first-author papers at NeurIPS 2026 workshops",
+      "tag": "workshops",
+      "detail": "Evaluation done honestly in ML for finance: threshold leakage, the wrong clock for order flow, untrained controls, e-value monitoring and embedding-geometry audits."
     },
     {
       "date": "Aug 2026",
@@ -609,7 +717,7 @@
       "domain": "vision"
     },
     {
-      "title": "Teaching Assistant, Machine Learning",
+      "title": "Teaching Assistant, Machine Learning, IIIT-Delhi",
       "detail": "120-student cohort (PhD, MTech, BTech) under Prof. Anubha Gupta: assignments, Kaggle competitions, office hours.",
       "kind": "Teaching",
       "dates": "Jan – May 2026",
@@ -632,8 +740,12 @@
       "detail": "Few-shot satellite object detection under an **NDA with NCIIPC (NTRO), Government of India**. It grew out of our **Top 3** finish among 670+ startups in the NCIIPC AI Grand Challenge.",
       "stats": [
         {
+          "value": "+35% mAP",
+          "label": "over our first baseline"
+        },
+        {
           "value": "₹38L",
-          "label": "secured · ₹30L grants + ₹8L prizes (NCIIPC)"
+          "label": "(about $40K) secured · ₹30L grants + ₹8L prizes (NCIIPC)"
         },
         {
           "value": "Top 3",
@@ -749,8 +861,12 @@
   ],
   "service": [
     {
+      "label": "Teaching",
+      "text": "Teaching assistant for **Machine Learning** under Prof. Anubha Gupta (Jan – May 2026): 120 students, from B.Tech to PhD. It showed me how differently people approach the same problem, and their reasoning sometimes changed how I saw a concept I thought I knew well."
+    },
+    {
       "label": "Mentoring",
-      "text": "More than 10 juniors at StarkVision have reached publication, with no faculty lab and no compute budget."
+      "text": "I co-founded **StarkVision** in my second year to do research independently and open it up to other undergraduates. We started with no faculty lab and no compute budget. Today we are about 20 students, and more than 10 juniors have published. Helping them through their first papers is the part I enjoy most."
     },
     {
       "label": "Reviewing",
@@ -797,41 +913,30 @@
       "venue": "ICML 2026 · Seoul"
     }
   ],
-  "skills": {
-    "Languages": [
-      "Python",
-      "C++",
-      "Java",
-      "C"
-    ],
-    "ML / Research": [
-      "PyTorch",
-      "Hugging Face",
-      "PyG",
-      "scikit-learn",
-      "OpenCV",
-      "TensorFlow",
-      "TransformerLens",
-      "PEFT"
-    ],
-    "LLM / Agents": [
-      "LangGraph",
-      "Ollama",
-      "Agent orchestration"
-    ],
-    "Systems": [
-      "CUDA",
-      "Git",
-      "Docker",
-      "Linux",
-      "W&B",
-      "FastAPI",
-      "PostgreSQL",
-      "React"
-    ]
-  },
   "contact": {
-    "headline": "If one of these questions is also yours, write to me.",
-    "note": "Temperament: somewhere between Richard Hendricks and Sheldon Cooper. Will ask for the untrained baseline."
-  }
+    "headline": "If one of these questions is also yours, write to me."
+  },
+  "researchLead": "What does a network know that we are not reading out? I ask it in four ways.",
+  "awards": [
+    {
+      "year": "2026",
+      "title": "ICML 2026 Spotlight",
+      "text": "LOES, on reading intermediate layers."
+    },
+    {
+      "year": "2025",
+      "title": "Top 3 of 670+ startups, NCIIPC Startup India AI Grand Challenge",
+      "text": "Government of India. Few-shot search in satellite images; ₹38L (about $40K) in grants and prizes."
+    },
+    {
+      "year": "2025",
+      "title": "Rank 54 of 20,000+, Amazon ML Challenge",
+      "text": "Multimodal price prediction."
+    },
+    {
+      "year": "2024",
+      "title": "National finalist, Smart India Hackathon",
+      "text": "Top 2 of 100+ teams, with REDACT."
+    }
+  ]
 }
