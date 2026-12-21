@@ -29,152 +29,45 @@
     "body": "Hi Arush,\n\nI came across your portfolio and would like to connect. Could you please share your résumé?\n\nThanks!"
   },
   "figure": {
-    "title": "Same question, eight tasks: where in the network is the answer?",
-    "intro": "Most people read a network at its last layer. We kept asking whether that is the right place, on cars, streets, languages, voices and music. Each strip is one trained network, from input to output.",
-    "first": "input",
-    "last": "last layer",
-    "usedLabel": "where we found the signal",
-    "lastLabel": "where people usually look",
-    "scores": [
-      "last",
-      "ours"
+    "title": "The answer was already in the network.",
+    "text": "We did not retrain it. We only stopped reading the last layer and read better ones. The same idea worked on sound, voices, images and text.",
+    "legend": [
+      "reading the last layer",
+      "reading the layers we chose"
     ],
-    "groups": [
+    "rows": [
       {
-        "name": "Vision",
-        "rows": [
-          {
-            "task": "Which car is this?",
-            "model": "DINOv2-S, Stanford Cars",
-            "layers": 12,
-            "used": [
-              7,
-              10,
-              11
-            ],
-            "last": 49.4,
-            "ours": 60.1,
-            "unit": "accuracy",
-            "paper": "loes"
-          },
-          {
-            "task": "What is in the street?",
-            "model": "BEiT-B, Cityscapes",
-            "layers": 12,
-            "used": [
-              0,
-              3,
-              11
-            ],
-            "last": 36.1,
-            "ours": 39.2,
-            "unit": "mIoU",
-            "paper": "loes"
-          }
-        ]
+        "task": "Name an everyday sound",
+        "last": 31.5,
+        "ours": 69.3
       },
       {
-        "name": "Language",
-        "rows": [
-          {
-            "task": "What does this Urdu request want?",
-            "model": "mBERT, Massive Scenario",
-            "layers": 22,
-            "used": [
-              6,
-              7,
-              9,
-              20
-            ],
-            "last": 71.7,
-            "ours": 79.6,
-            "unit": "accuracy",
-            "paper": "loes"
-          },
-          {
-            "task": "And the same in Arabic?",
-            "model": "mBERT, Massive Scenario",
-            "layers": 22,
-            "used": [
-              6,
-              7,
-              9,
-              21
-            ],
-            "last": 75.4,
-            "ours": 80.6,
-            "unit": "accuracy",
-            "paper": "loes"
-          }
-        ]
+        "task": "Hear the emotion in a voice",
+        "last": 37.8,
+        "ours": 69.1
       },
       {
-        "name": "Speech",
-        "rows": [
-          {
-            "task": "Is this voice fake?",
-            "model": "Wav2Vec 2.0, ASVspoof 2019",
-            "layers": 12,
-            "used": [
-              0,
-              1,
-              2,
-              3
-            ],
-            "last": 90.9,
-            "ours": 98.7,
-            "unit": "accuracy",
-            "paper": "loes"
-          },
-          {
-            "task": "What is the speaker feeling?",
-            "model": "Wav2Vec 2.0, CREMA-D",
-            "layers": 12,
-            "used": [
-              5,
-              6,
-              7,
-              8
-            ],
-            "last": 37.8,
-            "ours": 69.1,
-            "unit": "accuracy",
-            "paper": "loes"
-          }
-        ]
+        "task": "Tell which car is in a photo",
+        "last": 49.4,
+        "ours": 60.1
       },
       {
-        "name": "Sound",
-        "rows": [
-          {
-            "task": "What made that sound?",
-            "model": "wav2vec2-B, ESC-50",
-            "layers": 13,
-            "used": [
-              2
-            ],
-            "last": 31.5,
-            "ours": 69.3,
-            "unit": "accuracy",
-            "paper": "audio-layers"
-          },
-          {
-            "task": "What genre is this song?",
-            "model": "wav2vec2-B, GTZAN",
-            "layers": 13,
-            "used": [
-              2
-            ],
-            "last": 43.0,
-            "ours": 71.5,
-            "unit": "accuracy",
-            "paper": "audio-layers"
-          }
-        ]
+        "task": "Understand a request in Urdu",
+        "last": 71.7,
+        "ours": 79.6
       }
     ],
-    "takeaway": "The task changes and the useful layers move, but the last layer alone is never the best place to read here. **LOES** finds the right layers with a few labels; our follow-ups find a good one with none.",
-    "caption": "Scores are test results in percent: accuracy, or mIoU for street scenes. These are examples where the gap is clear. It is not universal: image models trained only on ImageNet, such as MAE, keep most of the signal late."
+    "caption": "Percent correct on test data.",
+    "sources": [
+      [
+        "LOES, ICML 2026",
+        "loes"
+      ],
+      [
+        "Where to Read a Frozen Audio Encoder",
+        "audio-layers"
+      ]
+    ]
   },
   "questions": [
     {
@@ -268,8 +161,7 @@
       "summary": "LOES selects task-discriminative layer subspaces under orthogonality/isotropy constraints, with a geometric fine-tuning loss; gains over transfer baselines grow with depth.",
       "domain": "llm",
       "question": 1,
-      "id": "loes",
-      "part": "mathematical formulation, method development and implementation."
+      "id": "loes"
     },
     {
       "title": "Valence Asymmetries in Language Models: Representation, Behaviour, and Self-Report",
@@ -286,8 +178,7 @@
       "summary": "Across 171 emotions and 15 LLMs, valence forms a near-planar geometry that shapes behaviour such as refusal, yet models are far less likely to report negative emotions than positive ones, even when those emotions are decodable almost perfectly from their activations.",
       "domain": "llm",
       "question": 3,
-      "id": "valence",
-      "part": "emotion geometry and self-report."
+      "id": "valence"
     },
     {
       "title": "TOAM-YOLO: A Tiny Object-Aware Multi-Expert YOLO Framework for Diverse Domains",
@@ -302,8 +193,7 @@
         "openreview": "https://openreview.net/forum?id=2lIE1tgmRN"
       },
       "summary": "Hessian-curvature and Fourier-frequency experts with three-level attention, plug-and-play on YOLOv11/v12; consistent mAP gains on five tiny-object and blood-cell benchmarks for only 0.75M extra parameters.",
-      "domain": "vision",
-      "part": "attention at pixel, patch and region levels."
+      "domain": "vision"
     },
     {
       "title": "Catching AI-Generated Code at Scale: A Lightweight and Interpretable Detector for the LLM Era",
@@ -386,8 +276,7 @@
       "note": "Extended version under double-blind review.",
       "domain": "market",
       "question": 4,
-      "id": "untrained-twin",
-      "part": "lead author."
+      "id": "untrained-twin"
     },
     {
       "title": "When the Label Measures the Estimator: Threshold Leakage in Estimate-Scaled Evaluation Labels",

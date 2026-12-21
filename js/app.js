@@ -95,59 +95,31 @@
   }
 
   function renderFigure(parent, f) {
-    var fig = add(parent, 'figure', 'depth');
+    var fig = add(parent, 'figure', 'compare');
     add(fig, 'h3', null, f.title);
-    add(fig, 'p', 'depth-intro', f.intro);
+    add(fig, 'p', 'compare-text', f.text);
     var key = add(fig, 'p', 'key');
-    [['used', f.usedLabel], ['final', f.lastLabel]].forEach(function (k) {
+    ['last', 'ours'].forEach(function (k, i) {
       var item = add(key, 'span');
-      add(item, 'i', 'cell ' + k[0]);
-      item.appendChild(document.createTextNode(k[1]));
+      add(item, 'i', k);
+      item.appendChild(document.createTextNode(f.legend[i]));
     });
-    var head = add(fig, 'div', 'task task-head');
-    add(head, 'span');
-    var ends = add(head, 'span', 'ends');
-    add(ends, 'span', null, f.first);
-    add(ends, 'span', null, f.last);
-    var cols = add(head, 'span', 'scores');
-    add(cols, 'span', null, f.scores[0]);
-    add(cols, 'span', null, f.scores[1]);
-
-    f.groups.forEach(function (g) {
-      var group = add(fig, 'div', 'group');
-      add(group, 'h4', null, g.name);
-      var rows = add(group, 'div');
-      g.rows.forEach(function (r) {
-        var row = add(rows, 'div', 'task');
-        var name = add(row, 'div', 'task-name');
-        add(name, 'b', null, r.task);
-        link(name, r.model, '#' + r.paper);
-        var strip = add(row, 'div', 'strip');
-        strip.setAttribute('role', 'img');
-        strip.setAttribute('aria-label', 'Layers used: ' + r.used.join(', ') + '. Last layer: ' + (r.layers - 1) + '.');
-        for (var i = 0; i < r.layers; i++) {
-          var cell = add(strip, 'i', 'cell');
-          if (r.used.indexOf(i) >= 0) cell.className += ' used';
-          if (i === r.layers - 1) cell.className += ' final';
-          cell.title = 'Layer ' + i;
-          cell.style.transitionDelay = (300 + i * 35) + 'ms';
-        }
-        var scores = add(row, 'div', 'scores');
-        add(scores, 'span', null, r.last.toFixed(1));
-        add(scores, 'b', null, r.ours.toFixed(1));
+    f.rows.forEach(function (r) {
+      var row = add(fig, 'div', 'compare-row');
+      add(row, 'h4', null, r.task);
+      var bars = add(row, 'div');
+      ['last', 'ours'].forEach(function (k) {
+        var line = add(bars, 'div', 'bar-line');
+        add(line, 'i', k).style.width = (r[k] * 0.88) + '%';
+        add(line, k === 'ours' ? 'b' : 'span', null, Math.round(r[k]) + '%');
       });
     });
-    add(fig, 'p', 'takeaway', f.takeaway);
-    add(fig, 'figcaption', null, f.caption);
-
-    if (window.IntersectionObserver) {
-      fig.className += ' waiting';
-      new IntersectionObserver(function (seen, watcher) {
-        if (!seen.some(function (e) { return e.isIntersecting; })) return;
-        fig.classList.remove('waiting');
-        watcher.disconnect();
-      }, { rootMargin: '0px 0px -25% 0px' }).observe(fig);
-    }
+    var cap = add(fig, 'figcaption', null, f.caption + ' From ');
+    f.sources.forEach(function (x, i) {
+      if (i) cap.appendChild(document.createTextNode(' and '));
+      link(cap, x[0], '#' + x[1]);
+    });
+    cap.appendChild(document.createTextNode('.'));
   }
 
   function renderResearch(data) {
@@ -186,7 +158,6 @@
       });
     }
     add(body, 'p', null, p.summary);
-    if (p.part) add(body, 'p', null, '**My part:** ' + p.part);
     if (p.note) add(body, 'p', 'note', p.note);
     linkRow(body, p.links);
   }
