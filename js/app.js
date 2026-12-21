@@ -2,7 +2,7 @@
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var LINK_LABELS = {
     paper: 'Paper', openreview: 'OpenReview', code: 'Code', demo: 'Demo', talk: 'Talk',
-    preprint: 'Preprint', website: 'Team page'
+    preprint: 'Preprint', project: 'Project page', website: 'Team page'
   };
   var SOCIALS = [['scholar', 'Scholar'], ['github', 'GitHub'], ['linkedin', 'LinkedIn']];
   var HEAD_LAYER = 13;
@@ -93,7 +93,7 @@
       return d;
     }
 
-    var accepted = data.publications.filter(function (p) { return p.tier !== 'preprint'; });
+    var accepted = data.publications.filter(function (p) { return p.tier !== 'preprint' && p.tier !== 'review'; });
 
     $('brand-name').textContent = data.profile.name;
     $('brand-tag').textContent = data.profile.tagline;
@@ -440,7 +440,7 @@
       meta.appendChild(venue);
       if (p.venueLong) meta.appendChild(el('div', null, p.venueLong));
       var hot = p.highlight === true;
-      meta.appendChild(el('div', hot ? 'status-hot' : null, p.status + (p.tier === 'preprint' ? '' : ' · ' + p.year)));
+      meta.appendChild(el('div', hot ? 'status-hot' : null, p.status + (accepted.indexOf(p) < 0 ? '' : ' · ' + p.year)));
       var body = el('div');
       body.appendChild(el('h3', 'title', p.title));
       if (p.authors) body.appendChild(authorLine(p.authors));
@@ -460,18 +460,25 @@
 
     function renderPapers(wrap) {
       var list = data.publications.filter(function (p) { return p.tier === 'conference' || p.tier === 'journal'; });
-      wrap.appendChild(el('p', 'legend', data.researchIntro.replace('{count}', accepted.length)));
-      group(wrap, 'Main conference and journal', list.length);
+      wrap.appendChild(el('p', 'legend', data.researchIntro
+        .replace('{count}', accepted.length)
+        .replace('{main}', list.length)
+        .replace('{workshop}', accepted.length - list.length)));
+      group(wrap, 'Conference and journal', list.length);
       list.forEach(function (p) { wrap.appendChild(pubRow(p)); });
     }
 
     function renderWorkshops(wrap) {
       var ws = data.publications.filter(function (p) { return p.tier === 'workshop'; });
+      var review = data.publications.filter(function (p) { return p.tier === 'review'; });
       var pre = data.publications.filter(function (p) { return p.tier === 'preprint'; });
       group(wrap, 'Workshops', ws.length);
       ws.forEach(function (p) { wrap.appendChild(pubRow(p, true)); });
-      group(wrap, 'Preprints', pre.length);
-      pre.forEach(function (p) { wrap.appendChild(pubRow(p, true)); });
+      [['Under review', review], ['Preprints', pre]].forEach(function (entry) {
+        if (!entry[1].length) return;
+        group(wrap, entry[0], entry[1].length);
+        entry[1].forEach(function (p) { wrap.appendChild(pubRow(p, true)); });
+      });
     }
 
     function renderCompanies(wrap) {

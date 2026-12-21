@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "profile": {
     "name": "Arush Gumber",
     "email": "arush23136@iiitd.ac.in",
@@ -52,16 +52,16 @@
       }
     ],
     "credentials": "Final-year **B.Tech, Computer Science and AI, IIIT-Delhi** (2023–2027) · **GPA 8.91/10** · thesis with **Prof. Anubha Gupta** (SBILab) · research intern at **SHIBA AI** · collaborating with the **University of Vienna** · previously ML intern at **S&P Global**.",
-    "intro": "Modern models learn representations that nobody fully reads. The subject spends most waking hours reading them: **which layers hold the signal, what their geometry reveals, and when an evaluation is quietly lying.** The work runs on a recurring hunch that the domain changes but the underlying game usually does not, so the same questions get asked of images, audio, graphs, language and order books.",
+    "intro": "Modern models learn representations that nobody fully reads. The subject spends most waking hours reading them: **which layers hold the signal, what words fail to describe, what models do not say about themselves, and when an evaluation is quietly lying.** The work runs on a recurring hunch that the domain changes but the underlying game usually does not, so the same questions get asked of images, audio, graphs, language and order books.",
     "footnote": "Trading markets since age 16, which is probably why every backtest that looks too good gets audited twice.",
     "paragraphs": [
-      "I study **what deep models actually learn**: which layer knows what, and whether the evaluation we trust is measuring the model or the estimator.",
+      "I study **what deep models actually learn**: which layer knows what, what a description of a feature leaves out, whether a model's account of itself matches its activations, and how much of it all came from training.",
       "Then I make it pay rent: on satellites under a government NDA, on documents at S&P Global, on order books. **I have traded markets since I was 16.**"
     ]
   },
   "keyFacts": [
     {
-      "value": "15",
+      "value": "18",
       "label": "peer-reviewed papers",
       "countAccepted": true
     },
@@ -70,16 +70,16 @@
       "label": "2026 **Spotlight**"
     },
     {
-      "value": "TMLR",
-      "label": "journal, co-first author"
+      "value": "ICLR",
+      "label": "2027 main conference"
     },
     {
-      "value": "EMNLP",
-      "label": "2026 Industry Track"
+      "value": "TMLR",
+      "label": "2026 journal, co-first author"
     },
     {
       "value": "₹38L",
-      "label": "grants and prizes, **Top 3 of 670+**"
+      "label": "(about $40K) in grants and prizes, **Top 3 of 670+**"
     },
     {
       "value": "8.91",
@@ -186,7 +186,7 @@
       "lo": 4,
       "hi": 5,
       "name": "workshops",
-      "title": "Workshops and preprints",
+      "title": "Workshops and under review",
       "op": "many heads, one question"
     },
     {
@@ -242,7 +242,7 @@
     "news": "updates faster than my stock portfolio",
     "failure": "all true, especially no. 1"
   },
-  "researchIntro": "{count} peer-reviewed papers, including an ICML Spotlight, a TMLR journal paper, EMNLP, EACL Findings and a NeurIPS workshop oral. The A★ tag marks A* venues; * and † mark equal contribution.",
+  "researchIntro": "{count} peer-reviewed papers: {main} at conferences and journals, {workshop} at workshops. The A* tag marks main-conference papers at A* venues; * and † mark equal contribution.",
   "publications": [
     {
       "title": "Uncovering the Latent Potential of Deep Intermediate Representations",
@@ -262,6 +262,36 @@
       "domain": "llm"
     },
     {
+      "title": "Valence Asymmetries in Language Models: Representation, Behaviour, and Self-Report",
+      "authors": "A. Khandelwal*, A. Batra*, K. Thukral*, J. Khemani, A. Gumber, S. Sachdeva, K. Marwah, N. Batra",
+      "venue": "ICLR 2027",
+      "status": "Main conference",
+      "highlight": true,
+      "tier": "conference",
+      "year": 2027,
+      "astar": true,
+      "links": {
+        "project": "https://arnesh2212.github.io/valence-asymmetries/"
+      },
+      "summary": "Across 171 emotions and 15 LLMs, valence forms a near-planar geometry that shapes behaviour such as refusal, yet models are far less likely to report negative emotions than positive ones, even when those emotions are decodable almost perfectly from their activations.",
+      "domain": "llm"
+    },
+    {
+      "title": "TOAM-YOLO: A Tiny Object-Aware Multi-Expert YOLO Framework for Diverse Domains",
+      "authors": "V. Sharma*, A. Batra*, A. Gumber*, R. Gupta, A. Gupta",
+      "venue": "TMLR 2026",
+      "status": "Journal",
+      "highlight": true,
+      "tier": "journal",
+      "year": 2026,
+      "astar": false,
+      "links": {
+        "openreview": "https://openreview.net/forum?id=2lIE1tgmRN"
+      },
+      "summary": "Hessian-curvature and Fourier-frequency experts with three-level attention, plug-and-play on YOLOv11/v12; consistent mAP gains on five tiny-object and blood-cell benchmarks for only 0.75M extra parameters.",
+      "domain": "vision"
+    },
+    {
       "title": "Catching AI-Generated Code at Scale: A Lightweight and Interpretable Detector for the LLM Era",
       "authors": "A. Batra, K. Thukral, D. Sharma*, A. Khandelwal*, A. Gumber*",
       "venue": "EMNLP 2026",
@@ -269,7 +299,7 @@
       "highlight": true,
       "tier": "conference",
       "year": 2026,
-      "astar": true,
+      "astar": false,
       "links": {
         "paper": "https://aclanthology.org/2026.emnlp-industry.259/"
       },
@@ -280,8 +310,8 @@
     {
       "title": "Reading Between the Layers: Where Representation Quality Lives, and What Geometry Reveals",
       "authors": "A. Batra*, A. Khandelwal*, A. Gumber*, K. Thukral, K. Agrawal†, D. Sharma†",
-      "venue": "EACL 2027",
-      "status": "Findings",
+      "venue": "Findings of EACL 2027",
+      "status": "Accepted",
       "tier": "conference",
       "year": 2027,
       "astar": false,
@@ -293,13 +323,28 @@
       "domain": "llm"
     },
     {
+      "title": "Who Convinced Whom? Tracing How LLMs Change Their Minds in Multi-Agent Systems",
+      "authors": "A. Batra*, A. Khandelwal*, J. Khemani†, K. Thukral†, A. Gumber†, D. F. Lim, U. Kumar, P. X. Tan",
+      "venue": "Findings of AAMAS 2027",
+      "status": "Accepted",
+      "tier": "conference",
+      "year": 2027,
+      "links": {
+        "paper": "https://arxiv.org/html/2610.35930v1"
+      },
+      "summary": "MAD Bench, 2,400 questions: multi-agent debate raises unanimous wrong answers by 3.1 to 7.4 points, and we trace who moved whom.",
+      "domain": "llm",
+      "venueLong": "Autonomous Agents and Multiagent Systems",
+      "astar": false
+    },
+    {
       "title": "M-SCAN: A Multistage Framework for Lumbar Spinal Canal Stenosis Grading Using Multi-View Cross Attention",
       "authors": "A. Batra, A. Gumber, A. Kumar",
       "venue": "CVPR 2025",
       "status": "Demo Track",
       "tier": "conference",
       "year": 2025,
-      "astar": true,
+      "astar": false,
       "links": {
         "paper": "https://arxiv.org/abs/2503.01634",
         "code": "https://github.com/Deep-learning-exp/M-SCAN",
@@ -308,21 +353,6 @@
       },
       "summary": "Automated MRI spinal-stenosis grading at 0.971 AUROC with YOLO detection and multi-view cross-attention.",
       "domain": "bio"
-    },
-    {
-      "title": "TOAM-YOLO: A Tiny Object-Aware Multi-Expert YOLO Framework for Diverse Domains",
-      "authors": "V. Sharma*, A. Batra*, A. Gumber*, R. Gupta, A. Gupta",
-      "venue": "TMLR",
-      "status": "Accepted in July",
-      "highlight": true,
-      "tier": "journal",
-      "year": 2026,
-      "astar": true,
-      "links": {
-        "openreview": "https://openreview.net/forum?id=2lIE1tgmRN"
-      },
-      "summary": "Hessian-curvature and Fourier-frequency experts with three-level attention, plug-and-play on YOLOv11/v12; consistent mAP gains on five tiny-object and blood-cell benchmarks for only 0.75M extra parameters.",
-      "domain": "vision"
     },
     {
       "title": "Pretraining Buys Short-Horizon Direction: A Randomly-Initialized Control for Frozen Temporal Representations",
@@ -477,17 +507,26 @@
       "domain": "vision"
     },
     {
-      "title": "Who Convinced Whom? Tracing How LLMs Change Their Minds in Multi-Agent Systems",
-      "authors": "A. Batra*, A. Khandelwal*, J. Khemani†, K. Thukral†, A. Gumber†, D. F. Lim, U. Kumar, P. X. Tan",
-      "venue": "arXiv",
-      "status": "Under double-blind review",
-      "tier": "preprint",
+      "title": "What vision models see that words leave out",
+      "venue": "Under review",
+      "status": "Double-blind",
+      "tier": "review",
       "year": 2026,
-      "links": {
-        "paper": "https://arxiv.org/abs/2610.35930"
-      },
-      "summary": "MAD Bench, 2,400 questions: multi-agent debate raises unanimous wrong answers by 3.1 to 7.4 points, and we trace who moved whom.",
-      "domain": "llm"
+      "links": {},
+      "summary": "How much of a vision model's learned features can be put into language, and whether the part that cannot still carries meaning.",
+      "note": "Descriptive heading, not the title. Title and authors withheld during review.",
+      "domain": "vision"
+    },
+    {
+      "title": "What independently trained vision-language models share",
+      "venue": "Under review",
+      "status": "Double-blind",
+      "tier": "review",
+      "year": 2026,
+      "links": {},
+      "summary": "How much visual information carries over between models that were never trained together.",
+      "note": "Descriptive heading, not the title. Title and authors withheld during review.",
+      "domain": "multimodal"
     }
   ],
   "companies": [
@@ -513,11 +552,13 @@
       "role": "Co-Founder & Lead Researcher",
       "dates": "Aug 2024 – now",
       "domain": "llm",
-      "detail": "A 20-member student AI/ML research collective at IIIT-Delhi. Our work spans an ICML 2026 Spotlight, a TMLR journal paper, EMNLP 2026 Industry Track, CVPR 2025 Demo Track and a run of ICML and NeurIPS workshop papers. I set research direction, design experiments and mentor juniors from idea to acceptance; I was technical lead on our NCIIPC AI Grand Challenge entry, which became NivionAI.",
+      "detail": "A 20-member student AI/ML research collective at IIIT-Delhi. Our work spans an ICML 2026 Spotlight, ICLR 2027, a TMLR journal paper, EMNLP 2026 Industry Track, Findings of EACL 2027, CVPR 2025 Demo Track and a run of ICML and NeurIPS workshop papers. I set research direction, design experiments and mentor juniors from idea to acceptance; I was technical lead on our NCIIPC AI Grand Challenge entry, which became NivionAI.",
       "badges": [
         "ICML 2026 Spotlight",
-        "TMLR",
+        "ICLR 2027",
+        "TMLR 2026",
         "EMNLP 2026 Industry",
+        "Findings of EACL 2027",
         "CVPR 2025 Demo"
       ],
       "stats": [
@@ -745,7 +786,7 @@
   "experience": [
     {
       "title": "Research Intern, SHIBA AI (Tokyo, remote)",
-      "detail": "AI safety and mechanistic interpretability: representation-level analysis of multimodal LLMs and interventions on information flow in multi-agent debate, with Prof. Phan Xuan Tan.",
+      "detail": "AI safety and mechanistic interpretability: representation-level analysis of multimodal LLMs and interventions on information flow in multi-agent debate, with Prof. Phan Xuan Tan. Who Convinced Whom? (Findings of AAMAS 2027) came out of here.",
       "link": "https://www.shiba-ai.jp/team/arush-gumber",
       "kind": "Research",
       "dates": "Aug 2026 – now",
@@ -789,6 +830,18 @@
   ],
   "news": [
     {
+      "date": "Dec 2026",
+      "title": "Valence Asymmetries in Language Models accepted at ICLR 2027.",
+      "tag": "main conference",
+      "detail": "What 15 language models encode about emotion, how it shapes refusal, and what they leave out when asked."
+    },
+    {
+      "date": "Dec 2026",
+      "title": "Who Convinced Whom? accepted to Findings of AAMAS 2027.",
+      "tag": "conference",
+      "detail": "How LLM agents change their minds in debate, and why agreement can make them unanimously wrong."
+    },
+    {
       "date": "Nov 2026",
       "title": "Findings of EACL 2027: Reading Between the Layers accepted",
       "tag": "conference",
@@ -810,7 +863,7 @@
       "date": "Oct 2026",
       "title": "Preprint: Who Convinced Whom?",
       "tag": "preprint",
-      "detail": "Tracing how LLMs change their minds in multi-agent debate, with SHIBA AI. Under double-blind review."
+      "detail": "Tracing how LLMs change their minds in multi-agent debate, with SHIBA AI."
     },
     {
       "date": "Sep 2026",
