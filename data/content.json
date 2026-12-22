@@ -233,7 +233,7 @@
       "year": 2026,
       "links": {},
       "summary": "An untrained twin matches a trained JEPA on volatility; pretraining adds only one to two hours of directional signal.",
-      "note": "Extended version under double-blind review.",
+      "reviewNote": "Extended version under double-blind review.",
       "domain": "market",
       "question": 4,
       "id": "untrained-twin"
@@ -250,7 +250,7 @@
         "openreview": "https://openreview.net/forum?id=gJqq9RjLfv"
       },
       "summary": "When labels are scaled by an estimate, estimator error leaks into the label and manufactures ranking skill that is not there.",
-      "note": "Extended version under double-blind review.",
+      "reviewNote": "Extended version under double-blind review.",
       "domain": "market",
       "question": 4,
       "id": "threshold-leakage"
@@ -279,7 +279,7 @@
       "year": 2026,
       "links": {},
       "summary": "Range-based volatility estimators breach a loss limit at 1.9× its design rate; test-martingale monitoring catches it.",
-      "note": "Extended version under double-blind review.",
+      "reviewNote": "Extended version under double-blind review.",
       "domain": "market",
       "question": 4
     },
@@ -293,7 +293,7 @@
       "year": 2026,
       "links": {},
       "summary": "A deflation cascade shows that in-sample geometry signals survive certification under none of seven encoders.",
-      "note": "Extended version under double-blind review.",
+      "reviewNote": "Extended version under double-blind review.",
       "domain": "market",
       "question": 4
     },

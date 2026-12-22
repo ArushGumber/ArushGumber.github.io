@@ -125,7 +125,9 @@
       add(a, 'p', 'evidence', q.evidence);
       add(a, 'p', 'next', '**Next:** ' + q.next);
       var ul = add(a, 'ul');
-      q.papers.forEach(function (p) { link(add(ul, 'li'), p[1], '#' + p[0]); });
+      q.papers.forEach(function (p) {
+        if (!isReview(p[0])) link(add(ul, 'li'), p[1], '#' + p[0]);
+      });
     });
   }
 
@@ -154,8 +156,7 @@
   function renderPapers(data) {
     var groups = [
       ['Conference and journal', ['conference', 'journal']],
-      ['Workshop', ['workshop']],
-      ['Under review', ['review']]
+      ['Workshop', ['workshop']]
     ].map(function (g) {
       return [g[0], data.publications.filter(function (p) { return g[1].indexOf(p.tier) >= 0; })];
     });
@@ -167,6 +168,32 @@
       if (!g[1].length) return;
       add(s, 'h3', null, g[0]);
       g[1].forEach(function (p) { renderPaper(s, p, data.profile.self); });
+    });
+  }
+
+  function isReview(id) {
+    return id.indexOf('review-') === 0;
+  }
+
+  function renderReview(data) {
+    data.questions.forEach(function (q, i) {
+      var ul = document.querySelector('#question-' + (i + 1) + ' ul');
+      q.papers.forEach(function (p) {
+        if (isReview(p[0])) link(add(ul, 'li'), p[1], '#' + p[0]);
+      });
+    });
+    var titles = Array.prototype.slice.call(document.querySelectorAll('.paper h4'));
+    data.publications.forEach(function (p) {
+      if (!p.reviewNote) return;
+      var title = titles.filter(function (h) { return h.textContent === p.title; })[0];
+      if (!title) return;
+      var body = title.parentNode;
+      body.insertBefore(add(null, 'p', 'note', p.reviewNote), body.querySelector('.links'));
+    });
+    var s = document.getElementById('publications');
+    add(s, 'h3', null, 'Under review');
+    data.publications.forEach(function (p) {
+      if (p.tier === 'review') renderPaper(s, p, data.profile.self);
     });
   }
 
@@ -219,7 +246,7 @@
     link(add(s, 'p', 'mail'), data.profile.email, 'mailto:' + data.profile.email);
   }
 
-  fetch('data/content.json').then(function (r) { return r.json(); }).then(function (data) {
+  function renderPage(data) {
     var d = data.updated.split('-');
     document.getElementById('stamp').textContent = 'Updated ' + Number(d[2]) + ' ' + MONTHS[d[1] - 1] + ' ' + d[0];
     renderHero(data);
@@ -229,6 +256,16 @@
     renderPapers(data);
     renderExperience(data);
     renderContact(data);
+  }
+
+  if (window.PRERENDER) {
+    renderPage(window.PRERENDER);
+    return;
+  }
+
+  fetch('data/content.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
+    if (!document.getElementById('main').children.length) renderPage(data);
+    renderReview(data);
     var target = location.hash && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();
   });

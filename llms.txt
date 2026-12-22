@@ -1,0 +1,106 @@
+# Arush Gumber
+
+> B.Tech in Computer Science and AI, IIIT-Delhi, 2023–2027. GPA 8.91/10. Networks hold more than we read out of them.
+
+I study what trained networks learn and how to read it out of them. We usually read a network at its final layer, through short text labels for its features, or by asking the model itself. My research shows that each of these misses information the network holds.
+
+I work with Prof. Anubha Gupta at IIIT-Delhi, Prof. Phan Xuan Tan at SHIBA AI, Tokyo, and Prof. Dagmar Gromann at the University of Vienna. I have been a teaching assistant for Machine Learning (120 students, B.Tech to PhD) and co-founded StarkVision, a student research group of about 20, and NivionAI, which does few-shot detection in satellite imagery.
+
+Recent papers: ICML 2026 Spotlight, ICLR 2027, TMLR, EMNLP 2026 Industry Track, and Findings of EACL and AAMAS 2027.
+
+## Links
+
+- [Website](https://arushgumber.com/)
+- [Google Scholar](https://scholar.google.com/citations?user=9qjHhXkAAAAJ&hl=en)
+- [GitHub](https://github.com/ArushGumber)
+- [LinkedIn](https://www.linkedin.com/in/arushgumber/)
+- Email: arush23136@iiitd.ac.in
+
+## Research questions
+
+### Where does the information live?
+
+The final layer is usually treated as a network's best summary. Often it is not: what a task needs tends to sit in intermediate layers, and a layer's geometry can say so before anyone has labels.
+
+It holds up in industry too: at S&P Global, using LOES in a document-relevance model took F1 on industry fundamentals from 40% to 90%.
+
+Next: What property tells us, without labels and with guarantees, that a representation can be trusted?
+
+### What do our words for a feature leave out?
+
+Interpretability usually ends when a feature gets a name. I want to know what the name misses, and whether that remainder is noise or something the network really uses.
+
+In Whisper, sparse features explain up to 99.8% of the next layer, yet none of them stands for a single class.
+
+Next: Can we measure what a feature encodes that words cannot express?
+
+### Can a model's account of itself be trusted?
+
+Across 15 language models, what is decodable, what drives behaviour and what the model says turned out to be three different things.
+
+An added negative emotion can be decoded from the activations over 99% of the time. Qwen3.5‑9B picks the right word for it 5.9% of the time; guessing gives 50%.
+
+Next: When does a self-description match the activations, and can a mismatch warn us about unsafe behaviour?
+
+### How much of it came from training at all?
+
+The control I trust most is an untrained twin: same architecture, random weights, same evaluation. I started this line on my own, using financial data, where it is easy to fool yourself.
+
+On market volatility, a network with random weights matches the trained one. Training adds only one to two hours of direction.
+
+Next: Which parts of a representation are earned in training, and which come free with the architecture and the data?
+
+## Publications
+
+Matching * or † marks equal contribution.
+
+- [Uncovering the Latent Potential of Deep Intermediate Representations](https://arxiv.org/abs/2605.23033). A. Batra, A. Gumber\*, A. Khandelwal\*, J. Khemani, A. Gupta. ICML 2026, Spotlight. LOES selects task-discriminative layer subspaces under orthogonality/isotropy constraints, with a geometric fine-tuning loss; gains over transfer baselines grow with depth.
+- [Valence Asymmetries in Language Models: Representation, Behaviour, and Self-Report](https://arnesh2212.github.io/valence-asymmetries/). A. Khandelwal\*, A. Batra\*, K. Thukral\*, J. Khemani, A. Gumber, S. Sachdeva, K. Marwah, N. Batra. ICLR 2027, Main conference. Across 171 emotions and 15 LLMs, valence forms a near-planar geometry that shapes behaviour such as refusal, yet models are far less likely to report negative emotions than positive ones, even when those emotions are decodable almost perfectly from their activations.
+- [TOAM-YOLO: A Tiny Object-Aware Multi-Expert YOLO Framework for Diverse Domains](https://openreview.net/forum?id=2lIE1tgmRN). V. Sharma\*, A. Batra\*, A. Gumber\*, R. Gupta, A. Gupta. TMLR 2026, Journal. Hessian-curvature and Fourier-frequency experts with three-level attention, plug-and-play on YOLOv11/v12; consistent mAP gains on five tiny-object and blood-cell benchmarks for only 0.75M extra parameters.
+- [Catching AI-Generated Code at Scale: A Lightweight and Interpretable Detector for the LLM Era](https://aclanthology.org/2026.emnlp-industry.259/). A. Batra, K. Thukral, D. Sharma\*, A. Khandelwal\*, A. Gumber\*. EMNLP 2026, Industry Track. NanoDroid, a 5.1M-parameter detector at 90.8% weighted F1, rivaling UniXcoder with about 25× fewer parameters.
+- [Reading Between the Layers: Where Representation Quality Lives, and What Geometry Reveals](https://arxiv.org/abs/2611.31496). A. Batra\*, A. Khandelwal\*, A. Gumber\*, K. Thukral, K. Agrawal†, D. Sharma†. Findings of EACL 2027, Accepted. A closed-form, label-free Stable Geometry Index picks strong probing layers without labeled sweeps, lifting Hit@3 from 0.39 to 0.52 across 383 evaluation groups and 25 text models. A follow-up to LOES.
+- [Who Convinced Whom? Tracing How LLMs Change Their Minds in Multi-Agent Systems](https://arxiv.org/html/2610.35930v1). A. Batra\*, A. Khandelwal\*, J. Khemani†, K. Thukral†, A. Gumber†, D. F. Lim, U. Kumar, P. X. Tan. Findings of AAMAS 2027, Autonomous Agents and Multiagent Systems, Accepted. MAD Bench, 2,400 questions: multi-agent debate raises unanimous wrong answers by 3.1 to 7.4 points, and we trace who moved whom.
+- [M-SCAN: A Multistage Framework for Lumbar Spinal Canal Stenosis Grading Using Multi-View Cross Attention](https://arxiv.org/abs/2503.01634). A. Batra, A. Gumber, A. Kumar. CVPR 2025, Demo Track. Automated MRI spinal-stenosis grading at 0.971 AUROC with YOLO detection and multi-view cross-attention.
+- [Pretraining Buys Short-Horizon Direction: A Randomly-Initialized Control for Frozen Temporal Representations](https://arushgumber.com/#untrained-twin). A. Gumber, A. Batra, H. Dehra, S. Gumber, N. Batra, A. Khandelwal, K. Thukral. NeurIPS 2026 Workshop, Foundation Models for Temporal Systems, Oral, 9 of 154 accepted papers. An untrained twin matches a trained JEPA on volatility; pretraining adds only one to two hours of directional signal.
+- [When the Label Measures the Estimator: Threshold Leakage in Estimate-Scaled Evaluation Labels](https://openreview.net/forum?id=gJqq9RjLfv). A. Gumber, S. Gumber. NeurIPS 2026 Workshop, TAE: Can We Trust AI Evaluation?, Accepted. When labels are scaled by an estimate, estimator error leaks into the label and manufactures ranking skill that is not there.
+- [The Wrong Clock for Transaction Streams: Why Equal-Time Windows Fail as Trading Thins](https://arushgumber.com/#wrong-clock). A. Gumber, S. Gumber, T. P. Singh, P. V. Garg, I. Shekhar. NeurIPS 2026 Workshop, Foundation Models for Temporal Systems, Accepted. A volume clock adds 5.1 points of direction accuracy over equal-time windows across 14 NASDAQ ITCH sessions.
+- [Monitoring a Volatility-Targeted Loss Limit: A Case Study in Estimator-Induced Miscalibration](https://arushgumber.com/#publications). A. Gumber, S. Gumber, P. V. Garg, I. Shekhar. NeurIPS 2026 Workshop, E-Values: From Statistics to ML, Accepted. Range-based volatility estimators breach a loss limit at 1.9× its design rate; test-martingale monitoring catches it.
+- [Do Scalar Summaries of Foundation-Model Embedding Geometry Improve Volatility Forecasting? A Calibrated, Leakage-Aware Audit](https://arushgumber.com/#publications). A. Gumber, S. Gumber. NeurIPS 2026 Workshop, Foundation Models for Temporal Systems, Accepted. A deflation cascade shows that in-sample geometry signals survive certification under none of seven encoders.
+- [Faithful Is Not Interpretable: Sparse Features, Circuits, and Robustness in Frozen Audio Encoders](https://mlforaudioworkshop.github.io/accepted_submissions_2026/CameraReadys%204-83/74/CameraReady/Faithful%20Is%20Not%20Interpretable_compressed.pdf). A. Batra, A. Khandelwal†, A. Gumber†, K. Thukral†. ICML 2026 Workshop, ML for Audio, Accepted. SAEs and transcoders on seven audio encoders reach R² 0.998 yet correlate only 0.12 with monosemanticity.
+- [Where to Read a Frozen Audio Encoder: Objective-Induced Geometry and Zero-Label Layer Selection](https://mlforaudioworkshop.github.io/accepted_submissions_2026/CameraReadys%204-83/73/CameraReady/Where%20to%20Read%20a%20Frozen%20Audio%20Encoder.pdf). A. Batra, A. Khandelwal†, A. Gumber†, K. Thukral†. ICML 2026 Workshop, ML for Audio, Accepted. Label-free layer selection recovers 24 to 38 points lost to final-layer readout and cuts low-resource ASR CER by up to 23.9%.
+- [Adaptive Trimodal Fusion for Mental-Health Symptom Classification in Memes](https://openreview.net/forum?id=FBbO2ML253). A. Gumber. ICML 2026 Workshop, Trustworthy AI for Good, Accepted. A 1.7M-parameter trimodal head over frozen CLIP and MentalBART; 0.707 Macro-F1 on AxiOM with about 70× fewer trainable parameters.
+- [Graph-Based Cross-Modal Learning for Drug-Target Affinity Prediction](https://openreview.net/forum?id=aakl14l0sJ). A. Attri, J. Khemani, A. Gumber, A. Gupta. ICML 2026 Workshop, AI for Science, Accepted. A heterogeneous GNN fusing molecular and ESM-2 protein graphs; 14.95% lower MSE on KIBA cold-drug.
+- [DentalNet: Geometric Aware Multi-View Transformer for Occlusion Grade Prediction in Dental 3D Scans](https://openreview.net/forum?id=PpDLNxxeYQ). A. Batra\*, A. Gumber\*, V. Sharma, R. Sardana, T. Tripathi, A. Gupta. NeurIPS 2025 Workshop, Imageomics, Accepted. 2D/3D cross-attention over intraoral views and 3D scans for IOTN-DHC occlusion grading at 67% F1.
+- [SocialDF: Benchmark Dataset and Detection Model for Mitigating Harmful Deepfake Content on Social Media Platforms](https://dl.acm.org/doi/10.1145/3733567.3735573). A. Batra, J. Khemani\*, A. Gumber\*, A. Kumar\*, A. Jain, S. Gupta. ACM ICMR 2025 Workshop, MAD, Accepted. A real-world deepfake benchmark with a multi-agent LLM detector that integrates fact-checking.
+
+## Experience
+
+- Research Intern, SHIBA AI (Tokyo, remote) (Aug 2026 – now). AI safety and mechanistic interpretability: representation-level analysis of multimodal LLMs and interventions on information flow in multi-agent debate, with Prof. Phan Xuan Tan. Who Convinced Whom? (Findings of AAMAS 2027) came out of here.
+- Machine Learning Engineer Intern, S&P Global (Jun – Aug 2026). Built an M-BERT document-relevance model for Capital IQ Pro and used LOES to pick intermediate layers; Industry Fundamentals F1 went from 40% to 90%.
+- Research Collaborator, University of Vienna (Apr 2026 – now). With Prof. Dagmar Gromann (remote) on knowledge-graph representation learning and parameter-efficient fine-tuning.
+- Research Intern, Infosys Centre for AI (SBILab), IIIT-Delhi (Dec 2024 – now). With Prof. Anubha Gupta, my thesis advisor: representation learning, multimodal fusion and robust visual recognition. LOES, TOAM-YOLO, DentalNet and drug-target affinity came out of here.
+- Teaching Assistant, Machine Learning, IIIT-Delhi (Jan – May 2026). 120-student cohort (PhD, MTech, BTech) under Prof. Anubha Gupta: assignments, Kaggle competitions, office hours.
+- Computational Biology, UC San Diego (Feb – Apr 2025). With Prof. Pengtao Xie (remote): fine-tuned Geneformer and built RNA-seq pipelines for diabetic phenotype classification.
+- Co-Founder, NivionAI (Nov 2025 – now). Few-shot satellite object detection under an NDA with NCIIPC (NTRO), Government of India. It grew out of our Top 3 finish among 670+ startups in the NCIIPC AI Grand Challenge.
+- Co-Founder & Lead Researcher, StarkVision (Aug 2024 – now). A 20-member student AI/ML research collective at IIIT-Delhi. Our work spans an ICML 2026 Spotlight, ICLR 2027, a TMLR journal paper, EMNLP 2026 Industry Track, Findings of EACL 2027, CVPR 2025 Demo Track and a run of ICML and NeurIPS workshop papers. I set research direction, design experiments and mentor juniors from idea to acceptance; I was technical lead on our NCIIPC AI Grand Challenge entry, which became NivionAI.
+
+## Awards
+
+- ICML 2026 Spotlight (2026). LOES, on reading intermediate layers.
+- Top 3 of 670+ startups, NCIIPC Startup India AI Grand Challenge (2025). Government of India. Few-shot search in satellite images; ₹38L (about $40K) in grants and prizes.
+- Rank 54 of 20,000+, Amazon ML Challenge (2025). Multimodal price prediction.
+- National finalist, Smart India Hackathon (2024). Top 2 of 100+ teams, with REDACT.
+
+## Teaching, mentoring and service
+
+- Teaching: Teaching assistant for Machine Learning under Prof. Anubha Gupta (Jan – May 2026): 120 students, from B.Tech to PhD. It showed me how differently people approach the same problem, and their reasoning sometimes changed how I saw a concept I thought I knew well.
+- Mentoring: I co-founded StarkVision in my second year to do research independently and open it up to other undergraduates. We started with no faculty lab and no compute budget. Today we are about 20 students, and more than 10 juniors have published. Helping them through their first papers is the part I enjoy most.
+- Reviewing: ICLR 2027 (3 papers), AISTATS 2027 (4 papers), EMNLP 2026 Industry Track.
+- Talks: M-SCAN at CVPR 2025; SocialDF at ACM ICMR 2025.
+
+## Selected projects
+
+- LangGraph Multi-Agent Stock Reranker. A bounded LangGraph multi-agent reranker over a tuned blend of 7 expert rankers, with LLM sub-agents injecting macro, news and fundamentals.
+- DroidPlanner: JEPA World Model. Extended LeWM-style JEPA with a K=3 latent-consistency loss and a PatchSpatialAggregator restoring ViT patch info via gated pyramid fusion.
+- REDACT: Data Privacy Platform. A multimodal redaction engine with BERT-based NLP and few-shot domain adaptation for legal/medical docs, behind a secure pipeline.
+- Multimodal Price Prediction. Fused CLIP ViT-B/32 and DINOv2 visual embeddings with TF-IDF text via cross-attention; global embedding caches for 5× inference speedup.
